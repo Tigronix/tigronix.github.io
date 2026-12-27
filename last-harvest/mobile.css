@@ -147,3 +147,33 @@ header .primary,.bar .primary{margin:0;white-space:nowrap;min-height:2.65rem;pad
 @media(max-width:349px){
   .spec{font-size:.8rem}
 }
+/* Release area on the overview. The file link has no href until a ZIP exists. */
+#download{display:flex;align-items:center;gap:.7rem 1.15rem;flex-wrap:wrap;margin-top:clamp(1rem,3svh,2.1rem);scroll-margin-top:45svh}
+#mod-zip{display:inline-flex;align-items:center;gap:.7em;padding:.95em 1.4em;background:var(--gold);color:#110f09;font:700 clamp(.82rem,.95vw,1.08rem)/1.3 Golos,Arial,sans-serif;letter-spacing:.055em;text-transform:uppercase;text-decoration:none;clip-path:polygon(0 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%);position:relative;isolation:isolate}
+#mod-zip .icon{width:1.35em;height:1.35em;stroke-width:2}
+#mod-zip[aria-disabled]{background:#808078;color:#d4d4cb;cursor:default}
+#mod-zip[aria-disabled]:before{content:"";position:absolute;inset:1px;background:#131719;clip-path:inherit;z-index:-1}
+#mod-zip[href]:is(:focus-visible,:hover){background:var(--cream)}
+#release-status,#release-list{color:#d4d4cb;font-size:clamp(.875rem,1vw,1.1rem);font-weight:500;overflow-wrap:anywhere}
+#release-status{display:flex;align-items:center;gap:.65em;font-variant-numeric:tabular-nums}
+#release-status:before{content:"";width:.47em;height:.47em;flex:none;transform:rotate(45deg);background:var(--gold)}
+#release-list{text-underline-offset:.2em;color:var(--gold)}
+@media(min-width:901px){
+  .stage:has(.intro:not([hidden])){padding-block:2.6svh}
+  .intro h1{font-size:clamp(4.5rem,min(10vw,14.4svh),14rem)}
+  .intro .spec{margin-top:clamp(.9rem,2.4svh,2.2rem)}
+}
+@media(max-width:900px){
+  #download{margin-top:1.15rem;gap:.62rem .85rem}
+  #mod-zip{font-size:.8rem;padding:.92em 1.15em}
+}
+@media(max-width:415px){
+  #download{column-gap:.7rem}
+  #mod-zip{padding-inline:1em;font-size:.77rem}
+  #release-status,#release-list{font-size:.82rem}
+}
+@media(max-width:349px){
+  #download{column-gap:.55rem}
+  #mod-zip{font-size:.72rem;padding-inline:.77em}
+  #release-status,#release-list{font-size:.78rem}
+}

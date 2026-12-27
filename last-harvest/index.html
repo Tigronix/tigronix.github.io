@@ -18,12 +18,14 @@
   <script defer src="selection.js"></script>
   <script defer src="perks.js"></script>
   <script defer src="show.js"></script>
+  <script defer src="release.js"></script>
 </head>
 <body>
   <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="full" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
     <symbol id="exit" viewBox="0 0 24 24"><path d="M9 3v6H3m18 0h-6V3m0 18v-6h6M3 15h6v6"/></symbol>
     <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+    <symbol id="download-icon" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 15v6h18v-6"/></symbol>
     <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4.3"/><path d="M4 21v-1a8 7 0 0 1 16 0v1Z"/></symbol>
     <symbol id="keyboard" viewBox="0 0 28 24"><rect x="1" y="4.5" width="26" height="15" rx="1"/><path d="M5 9h1m3 0h1m3 0h1m3 0h1m3 0h1M5 12.5h1m3 0h1m3 0h1m3 0h1m3 0h1M9 16h10"/></symbol>
     <symbol id="images" viewBox="0 0 24 24"><rect x="5.5" y="2.5" width="16" height="16" rx="1"/><path d="m6 15 4-4 3 3 4-5 4 4M2 7v15h15"/><circle cx="10.5" cy="7.5" r="1"/></symbol>
@@ -50,6 +52,14 @@
           <h1 class="ink"><span>Last</span> <em>Harvest</em></h1>
           <p data-ru="Вместо пистолета и&amp;nbsp;одного силового кулака у&amp;nbsp;штурмовика теперь два кулака со&amp;nbsp;встроенными болтерами. Он&amp;nbsp;может зависнуть над врагами, дать очередь и&amp;nbsp;рывком ворваться в&amp;nbsp;толпу.">Trade your pistol and single power fist for two power fists with built-in bolters. Hover above the swarm, fire a burst, then dash straight into melee.</p>
           <div class="spec"><span><svg class="icon"><use href="#user"/></svg><b data-ru="Соло с ботами">Solo with bots</b></span><span><svg class="icon wide"><use href="#keyboard"/></svg><b data-ru="Клавиатура и мышь">Keyboard &amp; mouse</b></span></div>
+          <div id="download" data-state="pending">
+            <a id="mod-zip" role="link" aria-disabled="true" aria-describedby="release-status">
+              <svg class="icon" aria-hidden="true"><use href="#download-icon"/></svg>
+              <span data-ru="Скачать мод">Download mod</span>
+            </a>
+            <span id="release-status" role="status">Checking releases…</span>
+            <a id="release-list" href="https://github.com/Tigronix/tigronix.github.io/releases" hidden><span data-ru="Релизы на GitHub">GitHub releases</span> ↗</a>
+          </div>
         </article>
         <article hidden>
           <div class="kicker" data-ru="Стрельба с двух рук">Dual wielding</div>
