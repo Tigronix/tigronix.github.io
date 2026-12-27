@@ -278,3 +278,42 @@
   .p-emblem{display:none}
   .p-titles h1{font-size:1.05rem}
 }
+/* Keep the contact and release link visible while browsing both trees. */
+.p-heading .business-contact{margin-left:auto;padding-left:1rem}
+.p-actions{gap:clamp(.6rem,1.25vw,1.4rem)}
+.p-back{padding-left:1rem}
+@media(min-width:741px) and (max-width:1840px){
+  .p-actions .p-back span,.p-actions .p-help span{display:none}
+  .p-actions .p-help{justify-content:center;width:2.4rem}
+  .p-heading .business-contact{padding:0}
+}
+@media(min-width:741px) and (max-width:1200px){
+  .p-heading .p-titles{display:none}
+  .p-actions,.p-heading{gap:.6rem}
+  .p-heading .business-contact{--contact-size:1rem}
+  .p-heading .get-mod{padding-inline:.7rem;font-size:.77rem}
+}
+@media(min-width:741px) and (max-width:920px){
+  .p-heading .p-emblem{display:none}
+  .p-heading .business-contact{margin:0}
+  .p-actions .p-options select{padding-inline:.5rem 1.5rem;font-size:.81rem}
+  .p-actions .p-options:after{right:.63rem}
+  .p-actions .languages button{width:1.8rem}
+  .p-actions .get-mod{padding-inline:.5rem}
+  .p-actions,.p-heading{gap:.46rem}
+}
+@media(max-width:740px){
+  .p-heading .business-contact{order:-2;margin:0;padding:0;width:100%;--contact-size:clamp(1.03rem,4.8vw,1.35rem)}
+  .p-actions .get-mod{order:7;min-height:2.25rem;padding-inline:1rem}
+  .p-actions .p-options{width:auto;flex:1 1 45%}
+  .p-actions .p-options select{height:2.25rem}
+  .p-heading{row-gap:.42rem}
+  .p-node{scroll-margin-top:11rem}
+}
+@media(max-width:390px){
+  .p-actions .get-mod{padding-inline:.7rem;font-size:.735rem}
+  .p-actions .p-options select{padding-left:.55rem;font-size:.83rem}
+}
+
+.p-titles{white-space:nowrap}
+@media(min-width:741px){.p-actions .p-options{flex:none}}

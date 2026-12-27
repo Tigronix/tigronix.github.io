@@ -121,13 +121,13 @@ full.onclick=async()=>{
 };
 document.addEventListener('fullscreenchange',fullscreenState);
 document.addEventListener('keydown',e=>{
-  if(dialog.open||byId("builder").open||e.altKey||e.ctrlKey||e.metaKey)return;
+  if(document.querySelector("dialog[open]")||e.altKey||e.ctrlKey||e.metaKey)return;
   if(e.code==='KeyF'&&!full.hidden){full.click();return}
   if(e.key==='Home')openSlide(0);
   else if(e.key==='End')openSlide(slides.length-1);
   else if(['ArrowRight','PageDown'].includes(e.key))openSlide(page+1);
   else if(['ArrowLeft','PageUp'].includes(e.key))openSlide(page-1);
-  else if(e.code==='Space'&&!e.target.closest('button'))openSlide(page+1);
+  else if(e.code==='Space'&&!e.target.closest('button,a'))openSlide(page+1);
   else return;
   e.preventDefault();
 });

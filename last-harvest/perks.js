@@ -47,9 +47,11 @@
       <div class="p-top"><div class="p-wrapper p-heading">
         <img class="p-emblem" alt="${pick('Scythes of the Emperor','Косы Императора')}" src="crest.svg?v=2">
         <div class="p-titles"><span>Last Harvest</span><h1 id="builder-title" tabindex="-1" autofocus>${pick('Perk trees','Деревья перков')}</h1></div>
+        <div class="business-contact"></div>
         <div class="p-actions">
           <label class="p-options"><select aria-label="${pick('Perk layout','Схема перков')}" id="scheme"><option value="0">${pick('Current trees','Текущая схема')}</option><optgroup label="${pick('Archive','Архив')}">${data.slice(1).map((v,i)=>`<option value="${i+1}">${esc(v.name)}</option>`).join('')}</optgroup></select></label>
           <button type="button" class="p-help" aria-label="${pick('How to choose perks','Как выбрать перки')}" aria-expanded="false" aria-controls="help-text">${icon('question')}<span>${pick('How to play','Как выбрать')}</span></button>
+          <a class="get-mod" href="#download" data-download></a>
           ${siteLanguage.controls()}
           <button type="button" class="p-back" aria-label="${pick('Back to slides','К презентации')}" title="${pick('Back to slides','К презентации')} (Esc)"><span>${pick('Back to slides','К презентации')}</span>${icon('close')}</button>
         </div>
@@ -70,6 +72,8 @@
           </aside>
         </div>
       </div>`;
+    businessContact.bind(page);
+    harvestRelease.bind(page);
     q('#scheme').onchange=e=>renderVariant(+e.target.value);
     q('.p-help').onclick=()=>{
       const el=q('#help-text');el.hidden=!el.hidden;
