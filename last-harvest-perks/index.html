@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last Harvest Perk Trees</title>
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#1b1c1a);--ink:light-dark(#191a18,#ecece6);--soft:light-dark(#5a5d57,#a9aca3);
+--line:light-dark(#c9ccc4,#474a44);--card:light-dark(#f3f4f0,#262825);
+--r:light-dark(#1f6390,#7cbfe8);--rbg:light-dark(#dcebf5,#1d3444);
+--m:light-dark(#a8371f,#f0957c);--mbg:light-dark(#f8e2db,#45251c);
+--b:light-dark(#6a4b8c,#c8aee6);--bbg:light-dark(#ebe2f4,#372a47);
+--take:light-dark(#191a18,#ecece6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:22px max(16px,2.5vw) 56px}
+h1{font-size:32px;line-height:1.1;margin:0 0 6px}
+h2{font-size:21px;line-height:1.2;margin:0}
+p{margin:0;max-width:74ch}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--r);outline-offset:2px}
+.lead{color:var(--soft);margin-bottom:16px}
+.about{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 28px;margin-bottom:20px}
+.about b{display:block}
+.builds{display:grid;gap:8px;grid-template-columns:repeat(4,minmax(0,1fr));margin:8px 0 10px}
+.builds button{min-height:44px;padding:8px 12px;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:8px;line-height:1.25}
+.builds button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.builds small{display:block;color:var(--soft);font-size:13px}
+.play{min-height:4.6em;margin-bottom:12px}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--soft);margin-bottom:6px}
+.key i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px;border:2px solid}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin:18px 0 8px}
+.head span{color:var(--soft);font-size:14px}
+.head button{margin-left:auto;border:0;background:none;text-decoration:underline;min-height:32px;padding:0 4px;font-size:14px;color:var(--soft)}
+.scroll{overflow-x:auto;padding-bottom:6px}
+.tree{position:relative;display:grid;gap:14px 26px;grid-template-rows:auto;align-items:center;padding:4px 4px 6px}
+.tree svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.tier{font-size:13px;color:var(--soft);border-bottom:1px solid var(--line);padding-bottom:3px;align-self:start}
+.n{position:relative;z-index:1;min-height:56px;padding:6px 8px;border:2px solid var(--c);background:var(--cb);border-radius:8px;font-size:14px;line-height:1.2;font-weight:600;text-align:center;overflow-wrap:break-word}
+.n.ranged{--c:var(--r);--cb:var(--rbg)}.n.melee{--c:var(--m);--cb:var(--mbg)}.n.both{--c:var(--b);--cb:var(--bbg)}
+.n.small{border-radius:26px;font-weight:500}
+.n.deal::after{content:attr(data-cost);display:block;font-size:13px;font-weight:400}
+.n.key-perk{min-height:92px;border-width:4px;font-size:16px}
+.n[data-s=closed],.n[data-s=locked]{background:var(--bg);opacity:.62;border-style:dashed}
+.n[data-s=closed]{text-decoration:line-through}
+.n[data-s=taken]{background:var(--c);color:var(--bg);border-color:var(--c);box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--c)}
+#tip{position:absolute;z-index:9;width:min(520px,calc(100vw - 24px));padding:13px 15px;border:2px solid var(--ink);border-radius:10px;background:var(--bg);font-size:15px;line-height:1.42;box-shadow:0 8px 26px #0005;pointer-events:none}
+#tip[hidden]{display:none}
+#tip b{font-size:17px}
+#tip p{margin-top:7px}
+#tip .t{color:var(--soft);font-size:13px;margin-top:0}
+section.notes{margin-top:34px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 40px}
+ul{margin:8px 0 0;padding-left:20px}li{margin-bottom:7px}
+@media(max-width:820px){.about,section.notes{grid-template-columns:minmax(0,1fr)}.builds{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:27px}}
+</style>
+</head>
+<body>
+<main>
+<h1 data-say="ui.title"></h1>
+<p class="lead" data-say="ui.lead"></p>
+<div class="about"><p><b data-say="ui.how"></b><span data-say="tree.idea"></span></p><p><b data-say="ui.loss"></b><span data-say="tree.sacrifice"></span></p></div>
+<h2 data-say="ui.builds"></h2>
+<div class="builds" id="builds"></div>
+<p class="play" id="play" aria-live="polite"></p>
+<div class="key">
+<span><i style="border-color:var(--r);background:var(--rbg)"></i><span data-say="ui.legend.ranged"></span></span>
+<span><i style="border-color:var(--m);background:var(--mbg)"></i><span data-say="ui.legend.melee"></span></span>
+<span><i style="border-color:var(--b);background:var(--bbg)"></i><span data-say="ui.legend.both"></span></span>
+<span data-say="ui.legend.taken"></span><span data-say="ui.legend.locked"></span><span data-say="ui.legend.closed"></span>
+</div>
+<div id="trees"></div>
+<section class="notes">
+<div><h2 data-say="base.title"></h2><ul><li data-say="base.1"></li><li data-say="base.2"></li><li data-say="base.3"></li><li data-say="base.4"></li></ul></div>
+<div><h2 data-say="know.title"></h2><ul><li data-say="know.1"></li><li data-say="know.2"></li><li data-say="know.3"></li></ul></div>
+</section>
+</main>
+<div id="tip" role="tooltip" hidden></div>
+<script>
+{
+const DATA = {"tree":{"builds":[{"bolterKey":"key_ranged","fistKey":"key_ranged","bolterPath":["cold_dodge","chase_strike","third_jet","dodge_armor","hard_target","payback","key_ranged"],"fistPath":["self_charge","step_back","wave_armor","twin_wave","cool_charge","on_edge","key_ranged"]},{"bolterKey":"key_ranged","fistKey":"key_melee","bolterPath":["cold_dodge","chase_strike","third_jet","dodge_armor","hard_target","payback","key_ranged"],"fistPath":["double_block","gun_charge","living_wall","ground_deal","force_shield","after_blast","key_melee"]},{"bolterKey":"key_melee","fistKey":"key_ranged","bolterPath":["dash_cool","fire_to_pack","dash_refund","fast_comet","kill_circle","pierce_burst","key_melee"],"fistPath":["double_block","gun_charge","living_wall","wave_armor","cool_charge","on_edge","key_ranged"]},{"bolterKey":"key_melee","fistKey":"key_melee","bolterPath":["dash_cool","fire_to_pack","dash_refund","fast_comet","kill_circle","pierce_burst","key_melee"],"fistPath":["double_block","gun_charge","living_wall","ground_deal","force_shield","after_blast","key_melee"]}],"bolter":[{"id":"cold_dodge","tier":"COMMON","col":1,"row":"top","size":"fork","kind":"ranged","blocks":["dash_cool"],"unlocks":["chase_strike"],"deal":false},{"id":"dash_cool","tier":"COMMON","col":1,"row":"bottom","size":"fork","kind":"melee","blocks":["cold_dodge"],"unlocks":["fire_to_pack"],"deal":false},{"id":"chase_strike","tier":"MASTERCRAFTED","col":2,"row":"top","size":"small","kind":"melee","blocks":[],"unlocks":["dodge_armor"],"deal":false},{"id":"fire_to_pack","tier":"MASTERCRAFTED","col":2,"row":"bottom","size":"small","kind":"ranged","blocks":[],"unlocks":["dash_refund"],"deal":false},{"id":"third_jet","tier":"MASTERCRAFTED","col":3,"row":"side_top","size":"fork","kind":"ranged","blocks":["dash_refund"],"unlocks":[],"deal":true},{"id":"dodge_armor","tier":"MASTERCRAFTED","col":3,"row":"top","size":"fork","kind":"both","blocks":["fast_comet"],"unlocks":["third_jet","hard_target","dash_refund"],"deal":false},{"id":"dash_refund","tier":"MASTERCRAFTED","col":3,"row":"bottom","size":"fork","kind":"melee","blocks":["third_jet"],"unlocks":["kill_circle","fast_comet","dodge_armor"],"deal":false},{"id":"fast_comet","tier":"MASTERCRAFTED","col":3,"row":"side_bottom","size":"fork","kind":"melee","blocks":["dodge_armor"],"unlocks":[],"deal":false},{"id":"hard_target","tier":"ARTIFICER","col":4,"row":"top","size":"fork","kind":"ranged","blocks":["kill_circle"],"unlocks":["payback"],"deal":false},{"id":"kill_circle","tier":"ARTIFICER","col":4,"row":"bottom","size":"fork","kind":"melee","blocks":["hard_target"],"unlocks":["pierce_burst"],"deal":false},{"id":"payback","tier":"RELIC","col":5,"row":"top","size":"small","kind":"ranged","blocks":[],"unlocks":["key_ranged"],"deal":false},{"id":"pierce_burst","tier":"RELIC","col":5,"row":"bottom","size":"small","kind":"ranged","blocks":[],"unlocks":["key_melee"],"deal":false},{"id":"key_ranged","tier":"RELIC","col":6,"row":"top","size":"key","kind":"ranged","blocks":["key_melee"],"unlocks":[],"deal":false},{"id":"key_melee","tier":"RELIC","col":6,"row":"bottom","size":"key","kind":"melee","blocks":["key_ranged"],"unlocks":[],"deal":false}],"fist":[{"id":"self_charge","tier":"COMMON","col":1,"row":"top","size":"fork","kind":"both","blocks":["double_block"],"unlocks":["step_back"],"deal":false},{"id":"double_block","tier":"COMMON","col":1,"row":"bottom","size":"fork","kind":"melee","blocks":["self_charge"],"unlocks":["gun_charge"],"deal":false},{"id":"step_back","tier":"MASTERCRAFTED","col":2,"row":"top","size":"small","kind":"melee","blocks":[],"unlocks":["wave_armor"],"deal":false},{"id":"gun_charge","tier":"MASTERCRAFTED","col":2,"row":"bottom","size":"small","kind":"ranged","blocks":[],"unlocks":["living_wall"],"deal":false},{"id":"twin_wave","tier":"MASTERCRAFTED","col":3,"row":"side_top","size":"fork","kind":"ranged","blocks":["living_wall"],"unlocks":[],"deal":true},{"id":"wave_armor","tier":"MASTERCRAFTED","col":3,"row":"top","size":"fork","kind":"both","blocks":["ground_deal"],"unlocks":["twin_wave","cool_charge","living_wall"],"deal":false},{"id":"living_wall","tier":"MASTERCRAFTED","col":3,"row":"bottom","size":"fork","kind":"melee","blocks":["twin_wave"],"unlocks":["force_shield","ground_deal","wave_armor"],"deal":false},{"id":"ground_deal","tier":"MASTERCRAFTED","col":3,"row":"side_bottom","size":"fork","kind":"melee","blocks":["wave_armor"],"unlocks":[],"deal":true},{"id":"cool_charge","tier":"ARTIFICER","col":4,"row":"top","size":"fork","kind":"both","blocks":["force_shield"],"unlocks":["on_edge"],"deal":false},{"id":"force_shield","tier":"ARTIFICER","col":4,"row":"bottom","size":"fork","kind":"melee","blocks":["cool_charge"],"unlocks":["after_blast"],"deal":false},{"id":"on_edge","tier":"RELIC","col":5,"row":"top","size":"small","kind":"ranged","blocks":[],"unlocks":["key_ranged"],"deal":false},{"id":"after_blast","tier":"RELIC","col":5,"row":"bottom","size":"small","kind":"ranged","blocks":[],"unlocks":["key_melee"],"deal":false},{"id":"key_ranged","tier":"RELIC","col":6,"row":"top","size":"key","kind":"ranged","blocks":["key_melee"],"unlocks":[],"deal":false},{"id":"key_melee","tier":"RELIC","col":6,"row":"bottom","size":"key","kind":"melee","blocks":["key_ranged"],"unlocks":[],"deal":false}]},"text":{"ui.title":"Last Harvest Perk Trees","ui.lead":"Point at a perk to read what it does. Click to take it: the other side of the fork locks.","ui.how":"How it works","ui.loss":"What you give up","ui.builds":"Ready builds","ui.pick":"Take one key perk at the end of each tree, and this line tells how the combination plays.","ui.legend.ranged":"shooting","ui.legend.melee":"melee","ui.legend.both":"links both","ui.legend.taken":"filled: taken","ui.legend.locked":"dashed: not open yet","ui.legend.closed":"struck out: locked by your choice","ui.ranged":"Shooting","ui.melee":"Melee","ui.both":"Shooting and melee","ui.bolter":"Bolters","ui.fist":"Power Fist","ui.count":"{n} perks, taken {m}","ui.clear":"Clear all","ui.cost":"cost","ui.keyPerk":"Key perk","ui.fork":"Fork","ui.price":"Cost:","ui.why":"What for:","ui.closes":"Locks:","ui.closedBy":"Locked now by:","ui.opens":"Opens after:","ui.or":"or","ui.quote":"“{x}”","ui.inGame":"In the game:","base.title":"Without any perks","base.1":"A charge blast knocks enemies back within 7 metres.","base.2":"The wave of the charged attacks reaches 20 metres. They charge 30% faster than on the usual Power Fist.","base.3":"150 rounds and no reload. That is about 19 seconds of continuous fire. Perks give the rounds back.","base.4":"The Jump Pack has 2 Charges, the fist holds up to 4, and you have two Dodges while hovering.","know.title":"Good to know","know.1":"A light attack that hits an enemy while you have a fist charge spends it on a blast. You get charges from perfect blocks.","know.2":"Press X to hover. The right mouse button fires the Power Wave while hovering.","know.3":"You take only one of the two key perks at the end of each tree.","tier.COMMON":"Standard","tier.MASTERCRAFTED":"Master-Crafted","tier.ARTIFICER":"Artificer","tier.RELIC":"Relic","tree.idea":"The upper road leads to the shooter, the lower one to the fighter. Your first perk picks the road. The third column has one bridge: take the strong side perk of your road, or cross over to the other road.","tree.sacrifice":"You give up the whole other road. Three side perks are deals: something strong for something handy. Cross the bridge and the side perk of your road is locked.","build.0.name":"Sky Gunner","build.0.play":"You hover and fire in short bursts. Pressed? Two waves in different directions, and the charge for them comes by itself. Perfect dodges cool the bolters, repair your armour and refill the magazine.","build.1.name":"Flying Fortress","build.1.play":"A dodge opens a Gun Strike, and the Gun Strike gives both rounds and a fist charge. Build up to six: keep three and stand like a wall, spend the rest. If they get close, knock them back 15 metres and fire after them.","build.2.name":"Raider","build.2.play":"Overheat the bolters with a long burst, dash in and strike: the heat is gone and you fire point-blank. The fist crosses the bridge here: you start with blocks and end at Rapid Fire, so there is no Ground Shake and no Second Wave.","build.3.name":"Living Ram","build.3.play":"Drop into the crowd with a Ground Pound, take two charges from one block and throw everyone back 15 metres. Shoot while they run back, then catch the big one with a dash. A Finisher knocks the crowd away and returns a Jump Pack Charge.","bolter.cold_dodge.name":"Cold Dodge","bolter.cold_dodge.effect":"A perfectly timed Dodge completely cools the bolters. Cooldown is 15 seconds.","bolter.cold_dodge.why":"Fire almost to the limit, wait for an enemy attack, dodge it perfectly and keep firing.","bolter.dash_cool.name":"Cold Dash","bolter.dash_cool.effect":"Hitting an enemy with a Jump Pack Dash Attack completely cools the bolters. Cooldown is 10 seconds.","bolter.dash_cool.why":"Overheated? Do not wait: fly into an enemy and fire point-blank.","bolter.chase_strike.name":"Strike and Burst","bolter.chase_strike.effect":"After you hit an enemy with a melee attack out of a sprint or a Dodge, or with the Power Wave while hovering, the bolters generate 50 % less Heat for 4 seconds. Cooldown is 10 seconds.","bolter.chase_strike.why":"Cornered: dodge, one strike and a long burst instead of running away.","bolter.fire_to_pack.name":"Fuelled by Fire","bolter.fire_to_pack.effect":"A bolter kill restores 5 % of one Jump Pack Charge. Cooldown is 2 seconds.","bolter.fire_to_pack.why":"Shoot small enemies between dashes: it brings the next dash closer.","bolter.dodge_armor.name":"Reward for Precision","bolter.dodge_armor.effect":"A perfectly timed Dodge restores half an Armour Segment. Cooldown is 5 seconds.","bolter.dodge_armor.why":"You repair your armour by dodging, on the ground and in the air, instead of looking for someone to execute.","bolter.dash_refund.name":"On Target","bolter.dash_refund.effect":"Hitting an enemy with a Jump Pack Dash Attack restores half of a Jump Pack Charge. Cooldown is 15 seconds.","bolter.dash_refund.why":"End the dash with a strike, not with a landing next to the enemy. The next dash comes sooner.","bolter.fast_comet.name":"Swift Comet","bolter.fast_comet.effect":"Ground Pound reaches full power twice as fast. A fully prepared Ground Pound deals 20 % more Damage.","bolter.fast_comet.why":"Open the fight with a Ground Pound into the crowd and do not hang under fire while it charges.","bolter.hard_target.name":"Hard Target","bolter.hard_target.effect":"While hovering, you take 20 % less Ranged Damage.","bolter.hard_target.why":"Hover in front of the shooters and outgun them instead of hiding.","bolter.kill_circle.name":"Circle of Execution","bolter.kill_circle.effect":"After a Finisher, all enemies within 7 metres are knocked back. Cooldown is 10 seconds.","bolter.kill_circle.why":"Execute in the thick of the crowd: after the Finisher there is nobody around you.","bolter.payback.name":"Punisher's Reserve","bolter.payback.effect":"A Gun Strike restores 20 rounds. Cooldown is 10 seconds.","bolter.payback.why":"A big enemy eats your rounds and there are no small ones nearby: dodge its attack and take the rounds back with a Gun Strike.","bolter.pierce_burst.name":"Piercing Burst","bolter.pierce_burst.effect":"For 5 seconds after a Jump Pack Dash, each shot penetrates 1 additional target.","bolter.pierce_burst.why":"Dash to a spot where the crowd stands in a line and shoot right through it.","bolter.third_jet.name":"Third Dodge","bolter.third_jet.effect":"While hovering, you have three Jump Pack Dodges instead of two.","bolter.third_jet.price":"each one recharges in 4.5 seconds instead of 3.","bolter.third_jet.why":"Three dodges in a row right in the air, then a longer wait.","bolter.key_ranged.name":"Ghost Gunner","bolter.key_ranged.effect":"A perfectly timed Dodge refills the magazine. Cooldown is 10 seconds. Killing a Minoris enemy with the bolters returns 4 rounds and offsets 10 % Heat: the bolters do not heat for about 9 shots.","bolter.key_ranged.why":"You live by dodging: one perfect dodge and the magazine is full again. Miss the dodge on a big enemy and you have to count your rounds.","bolter.key_melee.name":"Assault","bolter.key_melee.effect":"Jump Pack has 4 Charges instead of 2. A Finisher restores 1 Jump Pack Charge. Cooldown is 30 seconds.","bolter.key_melee.why":"Spend a dash on every target instead of saving it for an escape: fly in, execute, fly to the next one.","fist.self_charge.name":"Self-Charging","fist.self_charge.effect":"Every 10 seconds you gain a fist charge while you have fewer than two.","fist.self_charge.why":"You almost always have a charge for a wave or a blast. For more than two you have to block.","fist.double_block.name":"Double Rebuff","fist.double_block.effect":"A Perfect Block grants two fist charges instead of one. Cooldown is 8 seconds.","fist.double_block.why":"You step into the attack on purpose: one perfect block pays for two blasts.","fist.step_back.name":"Break Away","fist.step_back.effect":"After a charge blast, you move 25 % faster for 4 seconds.","fist.step_back.why":"Cornered: a light attack throws the crowd back, you run clear and shoot from range again.","fist.gun_charge.name":"Charged by Gunfire","fist.gun_charge.effect":"A Gun Strike grants a fist charge. Cooldown is 8 seconds.","fist.gun_charge.why":"Do not waste a Gun Strike: it pays for the next blast. Works while hovering too.","fist.wave_armor.name":"Wave Armour","fist.wave_armor.effect":"While hovering, hitting an enemy with the Power Wave restores half an Armour Segment. Cooldown is 8 seconds.","fist.wave_armor.why":"You repair your armour in the air and do not have to land for a strike.","fist.living_wall.name":"Living Wall","fist.living_wall.effect":"While you hold three or more fist charges, you do not lose control upon taking Heavy Hits, cannot be knocked back and take 20 % less Melee Damage.","fist.living_wall.why":"A choice every time: spend a charge, or keep them and stand like a wall.","fist.ground_deal.name":"Ground Shake","fist.ground_deal.effect":"Hold the attack button without a Light Attack first: you leap and slam both fists into the ground, hitting all enemies within 15 metres. This strike deals twice the Damage.","fist.ground_deal.price":"Ground Shake replaces Thrust Jab.","fist.ground_deal.why":"Surrounded: leap and kill everything around you. This perk is too strong on purpose.","fist.cool_charge.name":"Cold Charge","fist.cool_charge.effect":"After you spend a fist charge on a blast or a wave, the bolters generate 30 % less Heat for 5 seconds. Cooldown is 8 seconds.","fist.cool_charge.why":"Blast first, then fire a long burst. Works while hovering and on the ground.","fist.force_shield.name":"Force Shield","fist.force_shield.effect":"After a charge blast, you take 25 % less Ranged Damage for 5 seconds.","fist.force_shield.why":"Spend a charge before you rush the shooters, not only when you are cornered.","fist.on_edge.name":"On the Edge","fist.on_edge.effect":"Once Heat passes 75 %, the bolters cool twice as fast until they are cold. If they overheat, the bonus is lost.","fist.on_edge.why":"Watch the heat gauge and stop firing at the last moment instead of holding the trigger.","fist.after_blast.name":"Tight Burst","fist.after_blast.effect":"For 5 seconds after a charge blast, bolter spread and recoil are halved.","fist.after_blast.why":"Throw the crowd back and mow it down from the hip while it runs at you again.","fist.twin_wave.name":"Second Wave","fist.twin_wave.effect":"While hovering, you have two Power Waves instead of one, each with its own cooldown of 2 seconds. One fist charge pays for both if the second follows within 2 seconds.","fist.twin_wave.price":"a charge blast on the ground no longer restores Armour.","fist.twin_wave.why":"Save your charges for the air: the first wave throws back the closest enemies, the second one the next.","fist.key_ranged.name":"Rapid Fire","fist.key_ranged.effect":"Fire Rate, hip-fire accuracy and Heat all increase by 50 %. A melee hit, a Power Wave hit or the start of a Finisher makes the bolters cool three times faster for 1.5 seconds while you are not firing.","fist.key_ranged.why":"Short furious bursts, with a strike or a Finisher in between to drop the heat.","fist.key_melee.name":"Bastion","fist.key_melee.effect":"A charge blast knocks back all enemies within 15 metres instead of 7. You hold 6 fist charges instead of 4.","fist.key_melee.why":"Hold your ground: build up charges and decide yourself when to clear the space around you."}};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const T = k => DATA.text[k];
+const say = (t, id, k) => T(`${t}.${id}.${k}`);
+const ROWS = ['side_top','top','bottom','side_bottom'];
+const TREES = ['bolter', 'fist'];
+let taken = {}, tipFor = null;
+const V = DATA.tree;
+const node = (t, id) => V[t].find(n => n.id === id);
+const parents = (t, id) => V[t].filter(n => n.unlocks.includes(id));
+
+// keep only what still has a way from the first column (a bridge must not hold itself up)
+function prune(t) {
+  const left = new Set(), go = V[t].filter(n => n.col === 1 && taken[t].has(n.id));
+  while (go.length) { const n = go.pop(); if (left.has(n.id)) continue; left.add(n.id); n.unlocks.filter(u => taken[t].has(u)).forEach(u => go.push(node(t, u))); }
+  taken[t] = left;
+}
+function state(t, n) {
+  if (taken[t].has(n.id)) return 'taken';
+  if (n.blocks.some(b => taken[t].has(b))) return 'closed';
+  const p = parents(t, n.id);
+  return !p.length || p.some(x => taken[t].has(x.id)) ? 'open' : 'locked';
+}
+function click(t, id) {
+  const n = node(t, id), s = state(t, n), p = parents(t, id), S = taken[t];
+  if (s === 'taken') S.delete(id);
+  else if (!p.length || p.some(x => S.has(x.id))) { n.blocks.forEach(b => S.delete(b)); S.add(id); }
+  prune(t); paint();
+}
+function load(b) { taken = {bolter:new Set(b.bolterPath), fist:new Set(b.fistPath)}; }
+const same = (a, b) => a.size === b.length && b.every(x => a.has(x));
+const keyOf = t => ['key_ranged','key_melee'].find(k => taken[t].has(k));
+
+function paint() {
+  for (const el of document.querySelectorAll('.n')) {
+    const n = node(el.dataset.t, el.dataset.id), s = state(el.dataset.t, n);
+    el.dataset.s = s; el.setAttribute('aria-pressed', s === 'taken');
+  }
+  for (const t of TREES) $('count-' + t).textContent = taken[t].size;
+  const kb = keyOf('bolter'), kf = keyOf('fist');
+  const b = V.builds.findIndex(x => x.bolterKey === kb && x.fistKey === kf);
+  document.querySelectorAll('#builds button').forEach((el, i) => {
+    const x = V.builds[i]; el.setAttribute('aria-pressed', same(taken.bolter, x.bolterPath) && same(taken.fist, x.fistPath));
+  });
+  $('play').innerHTML = b < 0 ? esc(T('ui.pick')) : `<strong>${esc(say('build', b, 'name'))}</strong><br>${esc(say('build', b, 'play'))}`;
+  lines(); if (tipFor) tip(tipFor);
+}
+function lines() {
+  for (const box of document.querySelectorAll('.tree')) {
+    const t = box.dataset.t, o = box.getBoundingClientRect(), at = {};
+    box.querySelectorAll('.n').forEach(e => { const r = e.getBoundingClientRect(); at[e.dataset.id] = {l:r.left-o.left, r:r.right-o.left, x:(r.left+r.right)/2-o.left, y:(r.top+r.bottom)/2-o.top, t:r.top-o.top, b:r.bottom-o.top}; });
+    let s = '';
+    for (const n of V[t]) for (const u of n.unlocks) {
+      const a = at[n.id], z = at[u], on = taken[t].has(n.id) && taken[t].has(u);
+      const col = node(t, u).col === n.col;
+      const d = col ? `M${a.x} ${a.y < z.y ? a.b : a.t}L${z.x} ${a.y < z.y ? z.t : z.b}` : `M${a.r} ${a.y}C${a.r+14} ${a.y} ${z.l-14} ${z.y} ${z.l} ${z.y}`;
+      s += `<path d="${d}" fill="none" style="stroke:var(${on ? '--take' : '--line'})" stroke-width="${on ? 4 : 2}"/>`;
+    }
+    box.querySelector('svg').innerHTML = s;
+  }
+}
+function tip(el) {
+  tipFor = el;
+  const t = el.dataset.t, n = node(t, el.dataset.id), s = state(t, n), box = $('tip');
+  const nm = (ids, sep = ', ') => ids.map(i => esc(T('ui.quote').replace('{x}', say(t, i, 'name')))).join(sep);
+  const p = parents(t, n.id).filter(x => !n.blocks.includes(x.id)).map(x => x.id);
+  const row = (k, html) => `<p><strong>${esc(T('ui.' + k))}</strong> ${html}</p>`;
+  const card = k => esc(DATA.game[`${t}.${n.id}.${k}`]);
+  box.innerHTML = `<p class="t">${[n.size === 'key' ? T('ui.keyPerk') : n.size === 'fork' ? T('ui.fork') : '', T('ui.' + n.kind)].filter(Boolean).map(esc).join(' · ')}</p><b>${esc(say(t, n.id, 'name'))}</b><p>${esc(say(t, n.id, 'effect'))}</p>${n.deal ? row('price', esc(say(t, n.id, 'price'))) : ''}${row('why', esc(say(t, n.id, 'why')))}`
+    + (n.blocks.length && s !== 'closed' ? row('closes', nm(n.blocks)) : '')
+    + (s === 'closed' ? row('closedBy', nm(n.blocks.filter(b => taken[t].has(b)))) : '')
+    + (s !== 'taken' && p.length && !p.some(i => taken[t].has(i)) ? row('opens', nm(p, ` ${esc(T('ui.or'))} `)) : '')
+    + (DATA.game ? row('inGame', `<span lang="en">${card('name')}. ${card('effect')}${n.deal ? ' Cost: ' + card('price') : ''}</span>`) : '');
+  box.hidden = false;
+  const r = el.getBoundingClientRect(), w = box.offsetWidth, h = box.offsetHeight, W = document.documentElement.clientWidth;
+  const below = r.bottom + 10 + h < innerHeight || r.top - 10 - h < 0;
+  box.style.left = Math.max(12, Math.min(W - w - 12, r.left + r.width/2 - w/2)) + scrollX + 'px';
+  box.style.top = (below ? r.bottom + 10 : r.top - 10 - h) + scrollY + 'px';
+}
+const hide = () => { tipFor = null; $('tip').hidden = true; };
+
+function draw() {
+  document.querySelectorAll('[data-say]').forEach(e => e.textContent = T(e.dataset.say));
+  $('builds').innerHTML = V.builds.map((b, k) => `<button id="build-${k}" data-b="${k}">${esc(say('build', k, 'name'))}<small>${esc(say('bolter', b.bolterKey, 'name'))} + ${esc(say('fist', b.fistKey, 'name'))}</small></button>`).join('');
+  $('trees').innerHTML = TREES.map(t => {
+    const N = V[t], cols = Math.max(...N.map(n => n.col)), rows = ROWS.filter(r => N.some(n => n.row === r)), tiers = {};
+    N.forEach(n => { const a = tiers[n.tier] ||= [99, 0]; a[0] = Math.min(a[0], n.col); a[1] = Math.max(a[1], n.col); });
+    return `<div class="head"><h2>${esc(T('ui.' + t))}</h2><span>${esc(T('ui.count')).replace('{n}', N.length).replace('{m}', `<span id="count-${t}"></span>`)}</span><button data-reset="${t}" id="reset-${t}">${esc(T('ui.clear'))}</button></div><div class="scroll"><div class="tree" data-t="${t}" style="grid-template-columns:repeat(${cols},minmax(118px,1fr));min-width:${cols*144}px"><svg aria-hidden="true"></svg>`
+      + Object.entries(tiers).map(([k, [a, b]]) => `<div class="tier" style="grid-row:1;grid-column:${a}/${b+1}">${esc(T('tier.' + k))}</div>`).join('')
+      + N.map(n => `<button class="n ${n.kind} ${n.size === 'key' ? 'key-perk' : n.size}${n.deal ? ' deal' : ''}" data-cost="${esc(T('ui.cost'))}" id="${t}-${n.id}" data-t="${t}" data-id="${n.id}" style="grid-column:${n.col};grid-row:${rows.indexOf(n.row)+3}">${esc(say(t, n.id, 'name'))}</button>`).join('') + '</div></div>';
+  }).join('');
+  ro.disconnect(); document.querySelectorAll('.tree').forEach(e => ro.observe(e));
+  paint();
+}
+const ro = new ResizeObserver(() => lines());
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return hide();
+  if (b.dataset.b) { load(V.builds[+b.dataset.b]); paint(); }
+  else if (b.dataset.reset) { taken[b.dataset.reset].clear(); paint(); }
+  else if (b.dataset.id) { tipFor = b; click(b.dataset.t, b.dataset.id); }
+});
+document.addEventListener('pointerover', e => { if (e.pointerType === 'touch') return; const n = e.target.closest('.n'); if (n) tip(n); else if (tipFor) hide(); });
+document.addEventListener('focusin', e => { if (e.target.matches('.n:focus-visible')) tip(e.target); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
+load(V.builds[0]); draw();
+}
+</script>
+</body>
+</html>
