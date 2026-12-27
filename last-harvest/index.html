@@ -10,15 +10,15 @@
   <link rel="preload" href="fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="art/assault.jpg" as="image">
   <link rel="stylesheet" href="style.css?v=3">
-  <link rel="stylesheet" href="mobile.css?v=4">
-  <link rel="stylesheet" href="perks.css?v=3">
+  <link rel="stylesheet" href="mobile.css?v=5">
+  <link rel="stylesheet" href="perks.css?v=4">
   <script defer src="lang.js"></script>
   <script defer src="trees.js"></script>
   <script defer src="trees-en.js"></script>
   <script defer src="selection.js"></script>
   <script defer src="contact.js?v=3"></script>
-  <script defer src="release.js?v=3"></script>
-  <script defer src="perks.js?v=3"></script>
+  <script defer src="release.js?v=4"></script>
+  <script defer src="perks.js?v=4"></script>
   <script defer src="show.js?v=3"></script>
 </head>
 <body>
@@ -42,7 +42,7 @@
       <div class="rule"></div>
       <div class="count" aria-hidden="true"><b id="num">01</b><span>/</span>05</div>
       <button id="infoBtn" aria-label="About the mod" title="About the mod"><svg class="icon"><use href="#info"/></svg><span data-ru="О моде">About the mod</span></button>
-      <a class="get-mod" href="#download" data-download></a>
+      <div class="get-mod"></div>
       <button class="primary" id="browse" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#tree"/></svg><span data-ru="Выбрать перки">Choose perks</span></button>
       <div id="deck-language"></div>
       <button id="expand" aria-label="Full screen" title="Full screen (F)"><svg class="icon"><use href="#full"/></svg></button>
@@ -93,12 +93,13 @@
     </nav>
   </main>
   <dialog id="more" aria-labelledby="modalName">
-    <div class="bar"><h2 id="modalName" data-ru="О моде">About the mod</h2><a class="get-mod" href="#download" data-download></a><button class="primary" id="about-browse" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#tree"/></svg><span data-ru="Выбрать перки">Choose perks</span></button><button id="closeBtn" aria-label="Close"><svg class="icon"><use href="#close"/></svg></button></div>
+    <div class="bar"><h2 id="modalName" data-ru="О моде">About the mod</h2><div class="get-mod"></div><button class="primary" id="about-browse" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#tree"/></svg><span data-ru="Выбрать перки">Choose perks</span></button><button id="closeBtn" aria-label="Close"><svg class="icon"><use href="#close"/></svg></button></div>
     <div class="business-contact"></div>
     <div id="details" class="modal-body">
       <p data-ru="Last Harvest — фанатский прототип Витольда (Tigronix) для Warhammer 40,000: Space Marine 2. Рассчитан на одиночные операции без ботов. Кооператив и игра с ботами не поддерживаются.">Last Harvest is a fan-made prototype by Vitold (Tigronix) for Warhammer 40,000: Space Marine 2. Play Operations solo without bots. Co-op and bot teammates are unsupported.</p>
       <h3 data-ru="Установка">Installation</h3>
-      <p data-ru="Сохраните любимое оружие во втором или третьем наборе штурмовика. Закройте игру и сделайте резервную копию папки &lt;code&gt;%LOCALAPPDATA%\Saber\Space Marine 2\storage&lt;/code&gt;. Отключите другие моды. Положите &lt;code&gt;last_harvest.pak&lt;/code&gt; в &lt;code&gt;client_pc\root\mods&lt;/code&gt; в папке игры, не распаковывая файл.">Move your favourite weapons to the second or third Assault loadout. Close the game and back up <code>%LOCALAPPDATA%\Saber\Space Marine 2\storage</code>. Disable other mods. Place <code>last_harvest.pak</code> in <code>client_pc\root\mods</code> inside the game folder. Leave the file packed.</p>
+      <p data-ru="Сохраните любимое оружие во втором или третьем наборе штурмовика. Закройте игру и сделайте резервную копию папки &lt;code&gt;%LOCALAPPDATA%\Saber\Space Marine 2\storage&lt;/code&gt;. Отключите другие моды. Выберите один способ установки. В Steam Workshop нажмите «Подписаться» и дождитесь загрузки. Если раньше ставили мод вручную, удалите старую ручную копию.">Move your favourite weapons to the second or third Assault loadout. Close the game and back up <code>%LOCALAPPDATA%\Saber\Space Marine 2\storage</code>. Disable other mods. Choose one installation method. On Steam Workshop, select Subscribe and wait for the download. Remove any previous manual copy before using Workshop.</p>
+      <p data-ru="Для ручной установки распакуйте ZIP с Nexus Mods или скачайте PAK напрямую с GitHub. Положите &lt;code&gt;last_harvest.pak&lt;/code&gt; в &lt;code&gt;client_pc\root\mods&lt;/code&gt; в папке игры, не распаковывая файл.">For a manual install, extract the ZIP from Nexus Mods or download the PAK directly from GitHub. Place <code>last_harvest.pak</code> in <code>client_pc\root\mods</code> inside the game folder. Leave the file packed.</p>
       <h3 data-ru="Снаряжение">Loadout</h3>
       <p data-ru="В&amp;nbsp;первом наборе штурмовика кулаки занимают слот ближнего боя, а&amp;nbsp;болтеры — слот пистолета. Комплект выбирают до&amp;nbsp;операции и&amp;nbsp;не&amp;nbsp;меняют у&amp;nbsp;капсулы. С&amp;nbsp;модом обычный силовой кулак работает некорректно.">Use the first Assault loadout. The fists occupy the melee slot and the bolters take the pistol slot. Equip both before the mission and keep the same loadout at drop pods. The standard power fist doesn’t work correctly with this mod.</p>
       <h3 data-ru="Приёмы">Combos</h3>

@@ -51,7 +51,7 @@
         <div class="p-actions">
           <label class="p-options"><select aria-label="${pick('Perk layout','Схема перков')}" id="scheme"><option value="0">${pick('Current trees','Текущая схема')}</option><optgroup label="${pick('Archive','Архив')}">${data.slice(1).map((v,i)=>`<option value="${i+1}">${esc(v.name)}</option>`).join('')}</optgroup></select></label>
           <button type="button" class="p-help" aria-label="${pick('How to choose perks','Как выбрать перки')}" aria-expanded="false" aria-controls="help-text">${icon('question')}<span>${pick('How to play','Как выбрать')}</span></button>
-          <a class="get-mod" href="#download" data-download></a>
+          <div class="get-mod"></div>
           ${siteLanguage.controls()}
           <button type="button" class="p-back" aria-label="${pick('Back to slides','К презентации')}" title="${pick('Back to slides','К презентации')} (Esc)"><span>${pick('Back to slides','К презентации')}</span>${icon('close')}</button>
         </div>

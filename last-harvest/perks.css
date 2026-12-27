@@ -291,7 +291,7 @@
   .p-heading .p-titles{display:none}
   .p-actions,.p-heading{gap:.6rem}
   .p-heading .business-contact{--contact-size:1rem}
-  .p-heading .get-mod{padding-inline:.7rem;font-size:.77rem}
+  .p-heading .get-mod{--dl-pad:.6rem;font-size:.77rem}
 }
 @media(min-width:741px) and (max-width:920px){
   .p-heading .p-emblem{display:none}
@@ -299,19 +299,19 @@
   .p-actions .p-options select{padding-inline:.5rem 1.5rem;font-size:.81rem}
   .p-actions .p-options:after{right:.63rem}
   .p-actions .languages button{width:1.8rem}
-  .p-actions .get-mod{padding-inline:.5rem}
+  .p-actions .get-mod{--dl-pad:.42rem;--dl-arrow:2rem}
   .p-actions,.p-heading{gap:.46rem}
 }
 @media(max-width:740px){
   .p-heading .business-contact{order:-2;margin:0;padding:0;width:100%;--contact-size:clamp(1.03rem,4.8vw,1.35rem)}
-  .p-actions .get-mod{order:7;min-height:2.25rem;padding-inline:1rem}
+  .p-actions .get-mod{order:7;min-height:2.25rem}
   .p-actions .p-options{width:auto;flex:1 1 45%}
   .p-actions .p-options select{height:2.25rem}
   .p-heading{row-gap:.42rem}
   .p-node{scroll-margin-top:11rem}
 }
 @media(max-width:390px){
-  .p-actions .get-mod{padding-inline:.7rem;font-size:.735rem}
+  .p-actions .get-mod{--dl-pad:.5rem;font-size:.735rem}
   .p-actions .p-options select{padding-left:.55rem;font-size:.83rem}
 }
 
