@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="23 20 456 384" fill="#ffc143" role="img" aria-labelledby="name">
+  <title id="name">Косы Императора</title>
+  <defs>
+    <path id="blade" d="M29 209Q58 110 145 68L144 61 185 38 192 43 223 26Q222 36 228 44Q204 44 217 65Q192 70 206 84Q198 88 209 108L303 268Q334 325 332 360Q318 384 282 398C280 386 302 366 300 349C300 335 283 319 289 308Q292 299 288 291L190 126Q171 97 161 103C165 90 149 81 140 90Q133 94 135 118Q77 136 38 230Q32 223 29 209Z"/>
+  </defs>
+  <use href="#blade"/>
+  <use href="#blade" transform="translate(502 0) scale(-1 1)"/>
+</svg>

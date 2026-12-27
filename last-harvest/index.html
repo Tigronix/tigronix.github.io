@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c0e0e">
+  <meta name="description" content="Last Harvest is a solo Assault mod for Space Marine 2. Explore twin power fists, wrist-mounted bolters, hovering, new attacks and 28 perks.">
+  <title>Last Harvest — Space Marine 2 Mod</title>
+  <link rel="icon" type="image/svg+xml" href="crest.svg?v=2">
+  <link rel="preload" href="fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="art/assault.jpg" as="image">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="mobile.css">
+  <link rel="stylesheet" href="perks.css">
+  <script defer src="lang.js"></script>
+  <script defer src="trees.js"></script>
+  <script defer src="trees-en.js"></script>
+  <script defer src="selection.js"></script>
+  <script defer src="perks.js"></script>
+  <script defer src="show.js"></script>
+</head>
+<body>
+  <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="full" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+    <symbol id="exit" viewBox="0 0 24 24"><path d="M9 3v6H3m18 0h-6V3m0 18v-6h6M3 15h6v6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+    <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4.3"/><path d="M4 21v-1a8 7 0 0 1 16 0v1Z"/></symbol>
+    <symbol id="keyboard" viewBox="0 0 28 24"><rect x="1" y="4.5" width="26" height="15" rx="1"/><path d="M5 9h1m3 0h1m3 0h1m3 0h1m3 0h1M5 12.5h1m3 0h1m3 0h1m3 0h1m3 0h1M9 16h10"/></symbol>
+    <symbol id="images" viewBox="0 0 24 24"><rect x="5.5" y="2.5" width="16" height="16" rx="1"/><path d="m6 15 4-4 3 3 4-5 4 4M2 7v15h15"/><circle cx="10.5" cy="7.5" r="1"/></symbol>
+    <symbol id="tree" viewBox="0 0 24 24"><path d="m12 2 3 3-3 3-3-3zM5 16l3 3-3 3-3-3zm14 0 3 3-3 3-3-3zm-7-8v4m-7 4v-4h14v4"/></symbol>
+    <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M11 11h1v6m-2 0h4M11 7h1.7"/></symbol>
+  </svg>
+  <main id="deck" aria-label="Last Harvest presentation" aria-roledescription="Carousel">
+    <div id="art" class="art"><img class="shot assault" alt="Assault Marine in black and yellow armour with twin power fists and bolters" src="art/assault.jpg" fetchpriority="high"></div>
+    <div class="grain"></div>
+    <canvas id="sparks" aria-hidden="true"></canvas>
+    <header>
+      <div class="brand"><img src="crest.svg?v=2" alt="Scythes of the Emperor" width="50" height="42"><span>Space Marine 2</span></div>
+      <div class="rule"></div>
+      <div class="count" aria-hidden="true"><b id="num">01</b><span>/</span>05</div>
+      <button id="infoBtn" aria-label="About the mod" title="About the mod"><svg class="icon"><use href="#info"/></svg><span data-ru="О моде">About the mod</span></button>
+      <button class="primary" id="browse" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#tree"/></svg><span data-ru="Выбрать перки">Choose perks</span></button>
+      <div id="deck-language"></div>
+      <button id="expand" aria-label="Full screen" title="Full screen (F)"><svg class="icon"><use href="#full"/></svg></button>
+    </header>
+    <div class="stage">
+      <div class="story" aria-live="polite" aria-atomic="true">
+        <article class="intro">
+          <div class="kicker" data-ru="Мод для штурмовика">Assault class mod</div>
+          <h1 class="ink"><span>Last</span> <em>Harvest</em></h1>
+          <p data-ru="Вместо пистолета и&amp;nbsp;одного силового кулака у&amp;nbsp;штурмовика теперь два кулака со&amp;nbsp;встроенными болтерами. Он&amp;nbsp;может зависнуть над врагами, дать очередь и&amp;nbsp;рывком ворваться в&amp;nbsp;толпу.">Trade your pistol and single power fist for two power fists with built-in bolters. Hover above the swarm, fire a burst, then dash straight into melee.</p>
+          <div class="spec"><span><svg class="icon"><use href="#user"/></svg><b data-ru="Соло с ботами">Solo with bots</b></span><span><svg class="icon wide"><use href="#keyboard"/></svg><b data-ru="Клавиатура и мышь">Keyboard &amp; mouse</b></span></div>
+        </article>
+        <article hidden>
+          <div class="kicker" data-ru="Стрельба с двух рук">Dual wielding</div>
+          <h2 class="ink" data-ru="Парные &lt;em&gt;болтеры&lt;/em&gt;">Twin <em>bolters</em></h2>
+          <p data-ru="Над каждой кистью закреплён двуствольный болтер. Можно начать очередь от&amp;nbsp;бедра и&amp;nbsp;перейти к&amp;nbsp;прицельной стрельбе, не&amp;nbsp;прерывая огня.">Each gauntlet carries a double-barrelled bolter. Start firing from the hip and aim down the sights without letting go of the trigger.</p>
+          <p data-ru="На обе руки даётся &lt;strong&gt;150&amp;nbsp;патронов&lt;/strong&gt;. Перезарядки нет, зато длинные очереди перегревают стволы. Боезапас возвращают перки.">Both hands share <strong>150 rounds</strong>. There’s no reload. Long bursts overheat the barrels, and perks replenish your ammo.</p>
+        </article>
+        <article hidden>
+          <div class="kicker" data-ru="Ближний бой">Close combat</div>
+          <h2 class="ink single" data-ru="Удары &lt;em&gt;и казни&lt;/em&gt;">Strikes <em>&amp; kills</em></h2>
+          <p data-ru="Тяжёлые удары заряжаются на&amp;nbsp;30% быстрее, чем у&amp;nbsp;обычного кулака. Зажмите атаку после одного лёгкого удара для &lt;strong&gt;«Тисков»&lt;/strong&gt;, после двух — для &lt;strong&gt;«Огневого тарана»&lt;/strong&gt;.">Heavy attacks charge 30% faster than with a standard power fist. Hold attack after one light hit for <strong>the Vice</strong> or after two for <strong>Fire Ram</strong>.</p>
+          <p data-ru="Зажмите атаку после трёх лёгких ударов. Штурмовик взлетит и&amp;nbsp;ударит кулаками о&amp;nbsp;землю, разгоняя толпу силовой волной.">Hold attack after three light hits to leap up and slam both fists into the ground. The shockwave scatters the swarm.</p>
+          <p data-ru="Среди новых казней воинов тиранидов — &lt;strong&gt;«Насквозь»&lt;/strong&gt; и&amp;nbsp;&lt;strong&gt;«За&amp;nbsp;Соту»&lt;/strong&gt;.">Finish off Tyranid Warriors with new executions like <strong>Through and Through</strong> and <strong>For Sotha</strong>.</p>
+        </article>
+        <article hidden>
+          <div class="kicker" data-ru="Прыжковый ранец">Jump pack</div>
+          <h2 class="ink" data-ru="Бой &lt;em&gt;в воздухе&lt;/em&gt;">Aerial <em>combat</em></h2>
+          <p data-ru="Нажмите &lt;kbd&gt;X&lt;/kbd&gt;, чтобы зависнуть над землёй. В&amp;nbsp;парении можно стрелять на&amp;nbsp;ходу, дважды подряд уклоняться и&amp;nbsp;делать двойной карательный выстрел.">Press <kbd>X</kbd> to hover. Fire on the move, dodge twice in a row or land a double Gun Strike in mid-air.</p>
+          <p data-ru="Идеальный блок на&amp;nbsp;земле даёт заряд кулака. В&amp;nbsp;воздухе нажмите &lt;kbd&gt;ПКМ&lt;/kbd&gt;, чтобы потратить его на&amp;nbsp;&lt;strong&gt;силовую волну&lt;/strong&gt;. А&amp;nbsp;сразу после рывка ранца та&amp;nbsp;же кнопка запускает удар вблизи.">A perfect block on the ground gives you a fist charge. In the air, press <kbd>RMB</kbd> to spend it on a <strong>Power Wave</strong>. Press the same button just after a jump pack dash for a melee strike.</p>
+        </article>
+        <article hidden>
+          <div class="kicker" data-ru="Два дерева навыков">Two skill trees</div>
+          <h2 class="ink single" data-ru="28 &lt;em&gt;перков&lt;/em&gt;">28 <em>perks</em></h2>
+          <p data-ru="Перки кулаков и&amp;nbsp;болтеров бесплатны. На&amp;nbsp;развилке можно взять только одну ветку.">All power fist and bolter perks are free. At each fork, you can take only one branch.</p>
+          <p data-ru="&lt;strong&gt;«Призрак-стрелок»&lt;/strong&gt; за&amp;nbsp;идеальный уворот даёт 25&amp;nbsp;патронов и&amp;nbsp;два заряда кулака раз в&amp;nbsp;10&amp;nbsp;секунд."><strong>Ghost Gunner</strong> rewards a perfect dodge with 25 rounds and two fist charges once every 10 seconds.</p>
+          <p data-ru="&lt;strong&gt;«Дрожь земли»&lt;/strong&gt; заменяет «Двойной топор» прыжком с&amp;nbsp;ударом по&amp;nbsp;всем врагам в&amp;nbsp;радиусе 15&amp;nbsp;метров."><strong>Ground Shake</strong> replaces Thrust Jab with a leaping slam that hits every enemy within 15 metres.</p>
+        </article>
+      </div>
+      <button id="swap" title="Change view"><svg class="icon"><use href="#images"/></svg><span>Next view</span><i aria-hidden="true"></i></button>
+    </div>
+    <nav aria-label="Slides">
+      <button class="chapter" aria-current="true"><img src="art/front.jpg" alt=""><span data-ru="Обзор">Overview</span></button>
+      <button class="chapter"><img src="art/bolters.png" alt=""><span data-ru="Болтеры">Bolters</span></button>
+      <button class="chapter"><img src="art/crowd.jpg" alt=""><span data-ru="Удары">Melee</span></button>
+      <button class="chapter"><img src="art/flight.jpg" alt=""><span data-ru="Парение">Hover</span></button>
+      <button class="chapter"><img src="art/pack.jpg" alt=""><svg viewBox="0 0 120 64" aria-hidden="true" class="perk-design"><path d="M0 32h20l18-18h40l18 18h25M20 32l18 18h40l18-18M38 14v36m40-36v36"/><path d="M38 6l8 8-8 8-8-8zM38 42l8 8-8 8-8-8zM78 6l8 8-8 8-8-8zM78 42l8 8-8 8-8-8zM96 18l14 14-14 14-14-14z"/><path d="m96 25 7 7-7 7-7-7z"/></svg><span data-ru="Перки">Perks</span></button>
+    </nav>
+  </main>
+  <dialog id="more" aria-labelledby="modalName">
+    <div class="bar"><h2 id="modalName" data-ru="О моде">About the mod</h2><button class="primary" id="about-browse" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#tree"/></svg><span data-ru="Выбрать перки">Choose perks</span></button><button id="closeBtn" aria-label="Close"><svg class="icon"><use href="#close"/></svg></button></div>
+    <div id="details" class="modal-body">
+      <p data-ru="Last Harvest — фанатский мод Витольда (Tigronix) для Warhammer 40,000: Space Marine 2. Рассчитан на&amp;nbsp;одиночные операции с&amp;nbsp;ботами. Кооператив не&amp;nbsp;поддерживается.">Last Harvest is a fan-made mod by Vitold (Tigronix) for Warhammer 40,000: Space Marine 2. It’s designed for solo Operations with bots. Co-op is unsupported.</p>
+      <h3 data-ru="Снаряжение">Loadout</h3>
+      <p data-ru="В&amp;nbsp;первом наборе штурмовика кулаки занимают слот ближнего боя, а&amp;nbsp;болтеры — слот пистолета. Комплект выбирают до&amp;nbsp;операции и&amp;nbsp;не&amp;nbsp;меняют у&amp;nbsp;капсулы. С&amp;nbsp;модом обычный силовой кулак работает некорректно.">Use the first Assault loadout. The fists occupy the melee slot and the bolters take the pistol slot. Equip both before the mission and keep the same loadout at drop pods. The standard power fist doesn’t work correctly with this mod.</p>
+      <h3 data-ru="Приёмы">Combos</h3>
+      <p data-ru="Серия из&amp;nbsp;четырёх лёгких ударов продолжается после уворота или рывка. Удержание кнопки в&amp;nbsp;начале серии даёт «Двойной топор». Идеальный блок заряжает кулак. Следующий лёгкий удар по&amp;nbsp;цели тратит заряд, отбрасывает врагов на&amp;nbsp;7&amp;nbsp;метров и&amp;nbsp;возвращает половину деления брони.">You can dodge or dash without breaking your four-hit light combo. Hold attack at the start for Thrust Jab. A perfect block charges your fist. Your next light hit spends that charge to knock enemies back 7 metres and restore half an armour segment.</p>
+      <h3 data-ru="Парение и камера">Hovering and camera</h3>
+      <p data-ru="Для парения нужен один полный заряд ранца. Само парение его не&amp;nbsp;расходует. &lt;kbd&gt;X&lt;/kbd&gt; включает и&amp;nbsp;выключает парение, &lt;kbd&gt;ПКМ&lt;/kbd&gt; выпускает волну. Вблизи камеры герой становится полупрозрачным. В&amp;nbsp;фоторежиме можно свободно отдалять камеру и&amp;nbsp;проходить сквозь персонажей.">You need one full jump pack charge to hover. Hovering keeps that charge intact. Press <kbd>X</kbd> to enter or leave hover mode and <kbd>RMB</kbd> to fire a Power Wave. The Marine fades when the camera gets close. In Photo Mode, you can pull the camera further back and move through characters.</p>
+      <h3 data-ru="Как листать">Navigation</h3>
+      <p data-ru="Выберите раздел внизу, проведите по&amp;nbsp;экрану или используйте клавиши влево и&amp;nbsp;вправо. Клавиша &lt;kbd&gt;F&lt;/kbd&gt; переключает полноэкранный режим.">Choose a section below, swipe, or use the left and right arrow keys. Press <kbd>F</kbd> to toggle full screen.</p>
+      <footer data-ru="Сборка lh_perks13 · Кадры из игровых тестов Last Harvest. Тексты перков в&amp;nbsp;игре на&amp;nbsp;английском. Код и&amp;nbsp;анимации мода созданы при помощи ИИ.">Build lh_perks13 · Images from Last Harvest playtests. In-game perk descriptions are in English. The mod’s code and animations were made with AI assistance.</footer>
+    </div>
+  </dialog>
+  <dialog id="builder" aria-labelledby="builder-title"></dialog>
+</body>
+</html>
