@@ -19,12 +19,12 @@ function localiseTrees(source) {
       key_melee:'Dash to a target, execute it and use the recovered charge to reach the next one.'
     },
     fist: {
-      self_charge:'You’ll usually have a charge ready for a wave or blast. Block to build up more than two.',
+      self_charge:'Store charges quietly between fights. They no longer expire over time.',
       double_block:'Time a single block to power two blasts.',
       step_back:'Knock the swarm back with a light hit, sprint clear and resume firing from range.',
       gun_charge:'Take every Gun Strike to power your next blast, even while hovering.',
-      twin_wave:'Save a charge for the air. Push back the first line with one wave and the next line with the second.',
-      wave_armor:'Repair your armour in mid-air without having to land a melee strike.',
+      twin_wave:'Two waves restore a full segment. Ground hits that spend adrenaline still restore armour.',
+      wave_armor:'Choose this path to unlock the second shot. The base armour reward applies once per wave.',
       living_wall:'Keep three charges for protection and spend any extra charges on blasts.',
       ground_deal:'When surrounded, leap and hit the entire group at once.',
       cool_charge:'Push enemies back, then fire a long burst. This works in the air and on the ground.',
@@ -135,6 +135,12 @@ function localiseTrees(source) {
       ground_deal:['Ground Shake','Hold attack without a preceding light hit to leap up and slam both fists into the ground, hitting all nearby enemies.','Open with a leap into the middle of a group.','Replaces Thrust Jab.']
     }
   };
+  const previous = {
+    kill_circle:{effect:'After a Finisher, all enemies within 7 metres are knocked back. Cooldown is 10 seconds.'},
+    self_charge:{why:'You’ll usually have a charge ready for a wave or blast. Block to build up more than two.'},
+    twin_wave:{why:'Save a charge for the air. Push back the first line with one wave and the next line with the second.'},
+    wave_armor:{effect:'While hovering, hitting an enemy with the Power Wave restores half an Armour Segment. Cooldown is 8 seconds.',why:'Repair your armour in mid-air without having to land a melee strike.'}
+  };
   return source.map((v,index)=>{
     const scheme=schemes[v.key];
     const tree={...v,...scheme,builds:v.builds.map((b,i)=>({...b,name:builds[i],play:scheme.play[i]}))};
@@ -143,8 +149,9 @@ function localiseTrees(source) {
         const override=index && archived[weapon][node.id];
         const [name,effect,why,price]=override || [];
         const base=source[0][weapon].find(n=>n.id===node.id)?.en;
-        return {...node,name:name||base.name,effect:effect||base.effect,
-          why:why||tips[weapon][node.id],price:override?price:base.price};
+        const prior=index && previous[node.id];
+        return {...node,name:name||base.name,effect:effect||prior?.effect||base.effect,
+          why:why||prior?.why||tips[weapon][node.id],price:override?price:base.price};
       });
     }
     return tree;

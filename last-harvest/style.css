@@ -17,18 +17,20 @@ button:disabled{cursor:default}
 .icon.wide{width:1.65rem}
 #deck{position:relative;isolation:isolate;min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;overflow:hidden;padding:clamp(1.15rem,3.8svh,3.5rem) var(--pad) clamp(1.5rem,5.25svh,4.8rem);background:radial-gradient(ellipse at 70% 31%,#26363a 0%,transparent 55%),radial-gradient(ellipse at 29% 99%,#231e16 0%,transparent 32%),#0a0c0d}
 .art,.grain,#sparks{position:absolute;inset:0;pointer-events:none;z-index:-3}
-.shot{display:block;position:absolute;top:3%;left:71%;transform:translateX(-50%);width:min(69vw,111svh);height:auto;opacity:1;mask-image:linear-gradient(to right,transparent 1%,black 29%,black 84%,transparent 100%),linear-gradient(to top,transparent 5%,black 37%,black 85%,transparent 100%);mask-composite:intersect}
-.shot.assault{top:8%;left:69.5%;mask-image:linear-gradient(to right,transparent 15.5%,black 34%,black 89%,transparent),linear-gradient(to top,transparent 7%,black 38%,black 95%,transparent 100%)}
-.shot.front{width:min(62vw,100svh);top:8%;left:71.5%;mask-image:linear-gradient(to right,transparent,black 16%,black 87%,transparent),linear-gradient(to top,transparent 4%,black 33%,black 95%,transparent)}
-.shot.pack{top:7%;left:72%;width:min(62vw,99svh);mask-image:linear-gradient(to right,transparent 15.5%,black 30%,black 84%,transparent),linear-gradient(to top,transparent 8%,black 35%,black 95%,transparent)}
-.shot.bolters{width:min(68vw,121svh);top:42%;left:73%;transform:translate(-50%,-50%);mask-image:linear-gradient(to right,transparent,black 28%,black 87%,transparent 100%),linear-gradient(to top,transparent,black 30%,black 73%,transparent 100%)}
-.shot.battle{width:max(116vw,198svh);left:calc(71% + var(--shift,0)*max(116vw,198svh));top:43%;transform:translate(-50%,-50%);mask-image:linear-gradient(to right,transparent,black 17%,black 83%,transparent),linear-gradient(to top,transparent 16%,black 32%,black 70%,transparent 86%);filter:contrast(1.05) brightness(1.08)}
-.shot.fire{--shift:.085;top:33%}
-.shot.aim{--shift:.14}
-.shot.duel{--shift:-.065}
-.shot.strike{--shift:.06}
-.shot.charge{--shift:.025}
-.shot.wave{--shift:-.02}
+.shot.battle{display:block;position:absolute;--span:max(151vw,201svh);width:var(--span);max-width:none;height:auto;left:calc(70% + var(--shift,0)*var(--span));top:var(--level,43%);transform:translate(-50%,-50%);mask-image:linear-gradient(to right,transparent 1%,black 18%,black 88%,transparent),linear-gradient(to top,transparent 14%,black 29%,black 74%,transparent 87%);mask-composite:intersect}
+.shot.breach{--shift:0.08;--level:36%;--mobile-level:41%}
+.shot.deckfight{--shift:0.0;--level:36%;--mobile-level:41%}
+.shot.redline{--shift:0.016;--level:44%;--mobile-level:47%}
+.shot.crossfire{--shift:-0.038;--level:20%;--mobile-level:29%}
+.shot.gargoyles{--shift:0.095;--level:34%;--mobile-level:39%}
+.shot.barrage{--shift:0.078;--level:34%;--mobile-level:39%}
+.shot.impact{--shift:0.023;--level:43%;--mobile-level:46%}
+.shot.ambush{--shift:0.045;--level:53%;--mobile-level:53%}
+.shot.outburst{--shift:0.04;--level:43%;--mobile-level:46%}
+.shot.overflight{--shift:0.032;--level:45%;--mobile-level:47%}
+.shot.skyfire{--shift:0.033;--level:35%;--mobile-level:40%}
+.shot.rush{--shift:0.094;--level:43%;--mobile-level:46%}
+.shot.sandstorm{--shift:0.055;--level:38%;--mobile-level:42%}
 .art:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,10,11,.94) 0%,rgba(9,11,12,.8) 22%,rgba(11,14,15,.41) 40%,transparent 57%),linear-gradient(0deg,#090b0c 1%,rgba(8,10,11,.97) 12%,rgba(8,10,11,.62) 21%,transparent 39%,transparent 74%,rgba(7,9,10,.17) 90%,#090b0cd9 100%),radial-gradient(ellipse 66% 80% at 63% 46%,transparent 44%,#080b0c88 93%)}
 .art.combat:after{background:linear-gradient(90deg,#090b0c 0%,#090b0cf7 17%,#090b0cdc 32%,#090b0cba 42%,#090b0c50 53%,transparent 65%),linear-gradient(0deg,#090b0c 9%,#090b0cd9 20%,transparent 40%,transparent 68%,#090b0c77 86%,#090b0c 99%)}
 .grain{z-index:-2;opacity:.23;mix-blend-mode:soft-light;background:url("noise.svg") repeat}
@@ -75,11 +77,9 @@ nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(.65rem,
 .chapter{isolation:isolate;height:var(--tabH);position:relative;overflow:hidden;text-align:left;background:#171b1c}
 .chapter img,.chapter:before,.chapter:after{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 .chapter img{object-fit:cover;filter:saturate(.86) brightness(.99);transition:transform .35s,filter .2s}
-.chapter:first-child img{object-position:center 0;scale:1.52;transform-origin:50% 0}
-.chapter:nth-child(2) img{object-position:center 70%}
-.chapter:nth-child(3) img{scale:1.65;transform-origin:55% 48%}
-.chapter:nth-child(4) img{scale:1.87;transform-origin:50% 46%}
-.chapter:nth-child(5) img{object-position:center 27%;filter:brightness(.58) saturate(.48)}
+.chapter img{object-position:center 52%;scale:1.55;transform-origin:49% 52%}
+.chapter:nth-child(2) img,.chapter:nth-child(3) img,.chapter:nth-child(4) img{scale:1.2}
+.chapter:nth-child(5) img{filter:brightness(.58) saturate(.48)}
 .chapter:before{content:"";z-index:0;background:linear-gradient(0deg,#070808f5,#080a0b55 56%,#07090905),linear-gradient(40deg,#06070799,transparent 75%)}
 .chapter:after{content:"";box-sizing:border-box;z-index:1;border:1px solid #e6e2d54a;transition:border-color .22s}
 .chapter span{position:absolute;z-index:1;left:8.5%;bottom:13%;font:700 clamp(.98rem,1.35vw,1.78rem)/1.3 Oswald,sans-serif;text-transform:uppercase;letter-spacing:.055em;text-shadow:0 1px 5px #000}
@@ -140,3 +140,9 @@ h2.single{font-size:clamp(2.4rem,min(5.8vw,9.5svh),8.4rem);white-space:nowrap;ma
   article:not(.intro) p{max-width:48ch}
   .intro h1{font-size:min(9vw,13.7svh)}
 }
+
+.shot.battle.crossfire{--span:max(125vw,172svh);--mobile-level:29%;mask-image:linear-gradient(to top,transparent 1%,black 14%,black 76%,transparent 95%)}
+.chapter:nth-child(2) img{transform-origin:56% 80%;object-position:center 87%}
+#details .patch-title{border-top:1px solid #ffffff30;padding-top:1.15em;color:var(--gold)}
+#details .patch-item{border-left:2px solid #e6b84977;padding-left:1em;margin:.8em 0}
+#details .patch-links a{color:var(--gold);text-decoration:underline;text-underline-offset:.18em}

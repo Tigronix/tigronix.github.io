@@ -6,7 +6,7 @@ const harvestRelease = (() => {
   const steam = 'https://steamcommunity.com/sharedfiles/filedetails/?id=3864658857';
   const nexus = 'https://www.nexusmods.com/warhammer40000spacemarine2/mods/681?tab=files';
   // Keep the verified file available even if the public GitHub API is rate-limited.
-  let version = '0.1.1';
+  let version = '0.1.2';
   const fileURL = () => 'https://github.com/' + repo + '/releases/download/last-harvest-v' + version + '/' + file;
   const svg = path => `<svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="${path}"/></svg>`;
   const download = svg('M12 2v13m-5-5 5 5 5-5M3 15v6h18v-6');

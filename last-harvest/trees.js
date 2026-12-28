@@ -310,11 +310,11 @@ const harvestTrees = [
     ],
     "deal": false,
     "name": "Круг казни",
-    "effect": "Конец казни отбрасывает всех вокруг на 7 м. Раз в 10 с.",
-    "why": "Казнишь в самой гуще: после казни вокруг пусто.",
+    "effect": "После казни восстановите полделения брони и отбросьте врагов в радиусе 15 м. Каждый получает 100 базового электрического урона. Перезарядка 10 с.",
+    "why": "Казните врага в центре роя. Броня вернётся один раз за волну.",
     "en": {
      "name": "Circle of Execution",
-     "effect": "After a Finisher, all enemies within 7 metres are knocked back. Cooldown is 10 seconds."
+     "effect": "After a Finisher, restore half an Armour Segment and knock back all enemies within 15 metres, dealing 100 damage to each. Cooldown is 10 seconds."
     }
    },
    {
@@ -414,8 +414,8 @@ const harvestTrees = [
     ],
     "deal": false,
     "name": "Самозаряд",
-    "effect": "Пока у кулака меньше двух зарядов, один заряд восстанавливается каждые 10 с.",
-    "why": "На волну или отталкивание почти всегда есть заряд. Больше двух копишь блоком.",
+    "effect": "Пока у вас меньше двух зарядов, каждые 10 с кулак бесшумно получает один заряд. Заряды сохраняются до расхода.",
+    "why": "Два заряда можно накопить между боями. Идеальный блок по-прежнему слышен.",
     "en": {
      "name": "Self-Charging",
      "effect": "Every 10 seconds you gain a fist charge while you have fewer than two."
@@ -494,15 +494,13 @@ const harvestTrees = [
      "living_wall"
     ],
     "unlocks": [],
-    "deal": true,
+    "deal": false,
     "name": "Вторая волна",
-    "effect": "В парении две силовые волны вместо одной, у каждой своя перезарядка 2 с. Один заряд кулака оплачивает обе, если вторую бить в течение 2 с.",
-    "why": "Бережёшь заряды для неба: первой волной отбрасываешь ближних, второй следующих.",
-    "price": "взрыв заряда на земле больше не возвращает броню.",
+    "effect": "В парении выпустите вторую волну в течение 2 с после первой без дополнительной траты заряда. Откат каждой волны 2 с. За каждую получите полделения брони даже при промахе.",
+    "why": "Две волны за один заряд восполняют целое деление. На земле броня за попадание сохраняется.",
     "en": {
      "name": "Second Wave",
-     "effect": "While hovering, you have two Power Waves instead of one, each with its own cooldown of 2 seconds. One fist charge pays for both if the second follows within 2 seconds.",
-     "price": "a charge blast on the ground no longer restores Armour."
+     "effect": "While hovering, release a second Power Wave within 2 seconds of the first at no extra charge. Each wave has a 2-second cooldown and restores half an Armour Segment even if it misses."
     }
    },
    {
@@ -522,11 +520,11 @@ const harvestTrees = [
     ],
     "deal": false,
     "name": "Броня от волны",
-    "effect": "Силовая волна, задевшая врага, возвращает половину деления брони. Раз в 8 с.",
-    "why": "Чинишь броню в воздухе и не садишься ради удара.",
+    "effect": "В парении каждая выпущенная волна возвращает полделения брони даже при промахе. Это базовое свойство. Перк открывает путь ко «Второй волне».",
+    "why": "Выберите этот путь для двух волн подряд. Дополнительного начисления за попадание нет.",
     "en": {
      "name": "Wave Armour",
-     "effect": "While hovering, hitting an enemy with the Power Wave restores half an Armour Segment. Cooldown is 8 seconds."
+     "effect": "Each Power Wave you release while hovering restores half an Armour Segment, even on a miss. This is a base effect. This node unlocks the path to Second Wave."
     }
    },
    {
@@ -566,13 +564,13 @@ const harvestTrees = [
     "unlocks": [],
     "deal": true,
     "name": "Дрожь земли",
-    "effect": "Зажмите атаку в начале серии. Штурмовик подпрыгнет и ударит обоими кулаками по земле. Удар наносит на 50 % больше урона и задевает всех врагов в радиусе 15 м.",
-    "why": "Окружили: прыгаешь и достаёшь всех вокруг себя одним ударом.",
+    "effect": "Зажмите атаку без предварительного лёгкого удара. Штурмовик подпрыгнет и ударит обоими кулаками по земле. Радиус 10 м, урон выше на 35%.",
+    "why": "Прыгните в гущу врагов и зацепите их одним ударом.",
     "price": "«Двойного топора» больше нет.",
     "en": {
      "name": "Ground Shake",
-     "effect": "Hold the attack button without a Light Attack first: you leap and slam both fists into the ground, hitting all enemies within 15 metres. This strike deals 50 % more Damage.",
-     "price": "Ground Shake replaces Thrust Jab."
+     "effect": "Hold the attack button without a Light Attack first: you leap and slam both fists into the ground, hitting all enemies within 10 metres. This strike deals 35 percent more Damage.",
+     "price": "Cost: Ground Shake replaces Thrust Jab."
     }
    },
    {

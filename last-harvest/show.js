@@ -4,39 +4,74 @@ const chapters=[...document.querySelectorAll('.chapter')];
 const slides=[...document.querySelectorAll('article')];
 const dialog=byId('more'),swap=byId('swap'),art=byId('art');
 const views=[
-  ['assault','front','pack'],
-  ['bolters','fire','aim'],
-  ['crowd','strike','wave'],
-  ['flight','charge','aim'],
-  ['duel','front','pack']
+  [
+    "breach",
+    "deckfight",
+    "redline"
+  ],
+  [
+    "crossfire",
+    "gargoyles",
+    "barrage"
+  ],
+  [
+    "impact",
+    "ambush",
+    "outburst"
+  ],
+  [
+    "overflight",
+    "skyfire"
+  ],
+  [
+    "rush",
+    "sandstorm"
+  ]
 ];
+const images={
+  "breach": "art/ops/breach.png",
+  "deckfight": "art/ops/deckfight.png",
+  "redline": "art/ops/redline.png",
+  "crossfire": "art/ops/crossfire.jpg",
+  "gargoyles": "art/ops/gargoyles.png",
+  "barrage": "art/ops/barrage.png",
+  "impact": "art/ops/impact.jpg",
+  "ambush": "art/ops/ambush.png",
+  "outburst": "art/ops/outburst.png",
+  "overflight": "art/ops/overflight.jpg",
+  "skyfire": "art/ops/skyfire.png",
+  "rush": "art/ops/rush.png",
+  "sandstorm": "art/ops/sandstorm.png"
+};
 const altEN={
-  assault:'Assault Marine in black and yellow armour with twin power fists and bolters',
-  front:'Front view of the twin power fists and all four barrels',
-  pack:'Jump pack and black cloak seen from behind',
-  bolters:'Close-up of the double-barrelled bolters on both gauntlets',
-  fire:'Bolter fire against Tyranids',
-  aim:'Over-the-shoulder view of the Assault Marine firing in mid-air',
-  crowd:'A strike in a swarm of Tyranids in the training hall',
-  strike:'Assault Marine striking a Tyranid Warrior in melee',
-  wave:'A Power Wave bursting through the swarm',
-  flight:'Assault Marine hovering in front of a Tyranid',
-  charge:'Assault Marine flying low between Tyranids',
-  duel:'Assault Marine within striking distance of a Tyranid'
+  "breach": "Twin fists in the middle of a Tyranid swarm on the sand",
+  "deckfight": "Jump pack jets above a deck surrounded by Tyranids",
+  "redline": "Close combat on an industrial walkway",
+  "crossfire": "Wrist bolters firing down a city street",
+  "gargoyles": "Tracking Gargoyles above the battlements",
+  "barrage": "Taking aim at a flying enemy inside the facility",
+  "impact": "A close-range strike against a Tyranid Warrior",
+  "ambush": "Leaping over Tyranids on a gantry",
+  "outburst": "The swarm breaks around the Marine on the sand",
+  "overflight": "Jet-assisted flight towards the desert fortifications",
+  "skyfire": "Hovering among Tyranids under red emergency lights",
+  "rush": "A jump pack dash towards the Tyranid Prime",
+  "sandstorm": "A wrist bolter burst against the advancing swarm"
 };
 const altRU={
-  assault:'Штурмовик в чёрно-жёлтой броне с двумя силовыми кулаками и болтерами',
-  front:'Парные силовые кулаки и все четыре ствола, вид спереди',
-  pack:'Прыжковый ранец и чёрный плащ со спины',
-  bolters:'Крепления двуствольных болтеров на обеих перчатках крупным планом',
-  fire:'Огонь из болтеров по тиранидам',
-  aim:'Стрельба в парении из-за плеча штурмовика',
-  crowd:'Удар в толпе тиранидов в зале симулятора',
-  strike:'Штурмовик атакует воина тиранидов вблизи',
-  wave:'Вспышка силового удара среди тиранидов',
-  flight:'Штурмовик зависает перед тиранидом на тяге прыжкового ранца',
-  charge:'Штурмовик пролетает над полом между тиранидами',
-  duel:'Штурмовик на дистанции удара от тиранида'
+  "breach": "Штурмовик с парными кулаками в гуще тиранидов на песке",
+  "deckfight": "Штурмовик на тяге ранца в кольце тиранидов",
+  "redline": "Схватка на металлическом настиле",
+  "crossfire": "Залп из наручных болтеров на городской улице",
+  "gargoyles": "Стрельба по гаргульям над укреплениями",
+  "barrage": "Штурмовик целится в летящего врага в цехе",
+  "impact": "Удар в упор по воину тиранидов",
+  "ambush": "Прыжок над тиранидами на переходе",
+  "outburst": "Тираниды разлетаются вокруг штурмовика на песке",
+  "overflight": "Полёт над песками к укреплениям",
+  "skyfire": "Бой в парении среди тиранидов в красном свете тревоги",
+  "rush": "Рывок на ранце к тираниду-прайму",
+  "sandstorm": "Очередь по наступающему рою из наручного болтера"
 };
 const {pick}=siteLanguage;
 const translated=[...document.querySelectorAll('[data-ru]')].map(el=>[el,el.innerHTML]);
@@ -62,12 +97,11 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 function showFrame(n){
   frame=n;
   const alt=pick(altEN,altRU);
-  const list=views[page], label=list[n], combat=!['assault','front','bolters','pack'].includes(label);
-  art.classList.toggle('combat',combat);
+  const list=views[page], label=list[n];
   if(!art.firstElementChild?.classList.contains(label)){
     const shot=new Image();
-    shot.className='shot '+label+(combat?' battle':'');
-    shot.src='art/'+label+(label==='bolters'?'.png':'.jpg');
+    shot.className='shot battle '+label;
+    shot.src=images[label];
     art.replaceChildren(shot);
     if(!reduce.matches)shot.animate([{opacity:.1},{opacity:1}],{duration:270,easing:'ease-out'});
   }

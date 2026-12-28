@@ -35,7 +35,7 @@
  .art .shot.front,.art .shot.pack{width:calc(var(--picture)*1.33)}
  .art .shot.pack{mask-image:linear-gradient(to right,transparent 16%,black 32%,black 82%,transparent),linear-gradient(to top,transparent 15%,black 46%,black 95%,transparent)}
  .art .shot.bolters{width:max(108vw,calc(var(--picture)*1.6));top:55%;transform:translate(-50%,-50%);mask-image:linear-gradient(to bottom,transparent,#000 30%,#000 70%,transparent)}
- .art .shot.battle{width:calc(var(--picture)*2.65);left:calc(50% + var(--shift,0)*var(--picture)*2.65);top:49%;transform:translate(-50%,-50%);mask-image:linear-gradient(to top,transparent 13%,black 33%,black 70%,transparent 87%)}
+ .art .shot.battle{width:calc(var(--picture)*2.65);left:calc(50% + var(--shift,0)*var(--picture)*2.65);top:var(--mobile-level,46%);transform:translate(-50%,-50%);mask-image:linear-gradient(to top,transparent 13%,black 33%,black 70%,transparent 87%)}
  .art .shot.fire{top:42%}
  .art:after,.art.combat:after{background:linear-gradient(0deg,#0a0c0d 1%,#0a0c0d99 16%,transparent 39%,transparent 72%,#0a0c0dd9 98%),linear-gradient(90deg,#090b0c99,transparent 25%,transparent 80%,#090b0c80)}
  #deck{background:#0a0c0d}
