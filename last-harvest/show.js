@@ -74,6 +74,11 @@ const altRU={
   "sandstorm": "Очередь по наступающему рою из наручного болтера"
 };
 const {pick}=siteLanguage;
+// Clone before the language switcher and changelog bind their controls.
+const logButton=document.querySelector('.intro .log-link');
+for(const row of document.querySelectorAll('article:not(.intro) .release-kicker')){
+  row.append(logButton.cloneNode(true));
+}
 const translated=[...document.querySelectorAll('[data-ru]')].map(el=>[el,el.innerHTML]);
 function translateDeck(){
   for(const [el,en] of translated) el.innerHTML=pick(en,el.dataset.ru);
@@ -141,6 +146,7 @@ function openSlide(i,update=true){
 }
 function fromURL(){
   const hash=location.hash.slice(1);
+  if(hash==='changelog' && history.state?.fromHarvest && swap.querySelector('b'))return;
   if(hash==='builder'&&history.state?.perksFromDeck)return;
   const target=hash==='builder'?4:Math.max(0,names.indexOf(hash));
   if(target!==page||!swap.querySelector('b'))openSlide(target,false);
