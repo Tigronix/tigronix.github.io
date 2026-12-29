@@ -40,7 +40,7 @@ const images={
   "outburst": "art/ops/outburst.png",
   "overflight": "art/ops/overflight.jpg",
   "skyfire": "art/ops/skyfire.png",
-  "rush": "art/ops/rush.png",
+  "rush": "art/ops/rush.png?v=ops1",
   "sandstorm": "art/ops/sandstorm.png"
 };
 const altEN={
@@ -94,18 +94,30 @@ function translateDeck(){
 const names=['overview','bolters','melee','hover','perks'];
 let page=0, frame=0;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
-function showFrame(n){
+let frameRequest=0;
+function showFrame(n,attempt=0){
+  const request=++frameRequest;
   frame=n;
   const alt=pick(altEN,altRU);
   const list=views[page], label=list[n];
-  if(!art.firstElementChild?.classList.contains(label)){
+  const current=art.firstElementChild;
+  if(current.classList.contains(label) && current.naturalWidth){
+    current.alt=alt[label];
+  }else{
+    // Keep the last painted frame until its replacement is decoded.
     const shot=new Image();
     shot.className='shot battle '+label;
+    shot.alt=alt[label];
+    shot.fetchPriority='high';
     shot.src=images[label];
-    art.replaceChildren(shot);
-    if(!reduce.matches)shot.animate([{opacity:.1},{opacity:1}],{duration:270,easing:'ease-out'});
+    shot.decode().then(()=>{
+      if(request!==frameRequest)return;
+      art.replaceChildren(shot);
+      if(!reduce.matches)shot.animate([{opacity:.7},{opacity:1}],{duration:180,easing:'ease-out'});
+    }).catch(()=>{
+      if(request===frameRequest && attempt+1<list.length)showFrame((n+1)%list.length,attempt+1);
+    });
   }
-  art.firstElementChild.alt=alt[label];
   swap.querySelector('span').textContent=page===0?pick('Next view','Другой ракурс'):pick('Next image','Другой кадр');
   swap.querySelector('i').innerHTML=list.map((_,j)=>'<b class="'+(j===n?'on':'')+'"></b>').join('');
   swap.setAttribute('aria-label',swap.innerText+pick('. Image ','. Сейчас ')+(n+1)+pick(' of ',' из ')+list.length);

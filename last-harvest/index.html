@@ -17,9 +17,12 @@
   <script defer src="trees-en.js?v=012"></script>
   <script defer src="selection.js"></script>
   <script defer src="contact.js?v=3"></script>
-  <script defer src="release.js?v=012"></script>
+  <script defer src="releases.js?v=012"></script>
+  <script defer src="release.js?v=history"></script>
   <script defer src="perks.js?v=4"></script>
-  <script defer src="show.js?v=012"></script>
+  <script defer src="show.js?v=ops1"></script>
+  <link rel="stylesheet" href="changelog.css">
+  <script defer src="changelog.js"></script>
 </head>
 <body>
   <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -50,7 +53,13 @@
     <div class="stage">
       <div class="story" aria-live="polite" aria-atomic="true">
         <article class="intro">
-          <div class="kicker" data-ru="Мод для штурмовика · 0.1.2">Assault class mod · 0.1.2</div>
+          <div class="kicker release-kicker">
+            <span data-ru="Мод для штурмовика">Assault class mod</span>
+            <button class="log-link" aria-haspopup="dialog" aria-controls="changelog">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6m3-4v5l4 2"/></svg>
+              <span data-ru="История изменений">Changelog</span><b data-version></b>
+            </button>
+          </div>
           <h1 class="ink"><span>Last</span> <em>Harvest</em></h1>
           <p data-ru="Вместо пистолета и&amp;nbsp;одного силового кулака у&amp;nbsp;штурмовика теперь два кулака со&amp;nbsp;встроенными болтерами. Он&amp;nbsp;может зависнуть над врагами, дать очередь и&amp;nbsp;рывком ворваться в&amp;nbsp;толпу.">Trade your pistol and single power fist for two power fists with built-in bolters. Hover above the swarm, fire a burst, then dash straight into melee.</p>
           <div class="spec"><span><svg class="icon"><use href="#user"/></svg><b data-ru="Соло без ботов">Solo without bots</b></span><span><svg class="icon wide"><use href="#keyboard"/></svg><b data-ru="Клавиатура и мышь">Keyboard &amp; mouse</b></span></div>
@@ -89,7 +98,7 @@
       <button class="chapter"><img src="art/ops/crossfire.jpg" fetchpriority="low" alt=""><span data-ru="Болтеры">Bolters</span></button>
       <button class="chapter"><img src="art/ops/impact.jpg" fetchpriority="low" alt=""><span data-ru="Удары">Melee</span></button>
       <button class="chapter"><img src="art/ops/overflight.jpg" fetchpriority="low" alt=""><span data-ru="Парение">Hover</span></button>
-      <button class="chapter"><img src="art/ops/rush.png" fetchpriority="low" alt=""><svg viewBox="0 0 120 64" aria-hidden="true" class="perk-design"><path d="M0 32h20l18-18h40l18 18h25M20 32l18 18h40l18-18M38 14v36m40-36v36"/><path d="M38 6l8 8-8 8-8-8zM38 42l8 8-8 8-8-8zM78 6l8 8-8 8-8-8zM78 42l8 8-8 8-8-8zM96 18l14 14-14 14-14-14z"/><path d="m96 25 7 7-7 7-7-7z"/></svg><span data-ru="Перки">Perks</span></button>
+      <button class="chapter"><img src="art/ops/rush.png?v=ops1" fetchpriority="auto" alt=""><svg viewBox="0 0 120 64" aria-hidden="true" class="perk-design"><path d="M0 32h20l18-18h40l18 18h25M20 32l18 18h40l18-18M38 14v36m40-36v36"/><path d="M38 6l8 8-8 8-8-8zM38 42l8 8-8 8-8-8zM78 6l8 8-8 8-8-8zM78 42l8 8-8 8-8-8zM96 18l14 14-14 14-14-14z"/><path d="m96 25 7 7-7 7-7-7z"/></svg><span data-ru="Перки">Perks</span></button>
     </nav>
   </main>
   <dialog id="more" aria-labelledby="modalName">
@@ -97,14 +106,8 @@
     <div class="business-contact"></div>
     <div id="details" class="modal-body">
       <p data-ru="Last Harvest — фанатский прототип Витольда (Tigronix) для Warhammer 40,000: Space Marine 2. Рассчитан на одиночные операции без ботов. Кооператив и игра с ботами не поддерживаются.">Last Harvest is a fan-made prototype by Vitold (Tigronix) for Warhammer 40,000: Space Marine 2. Play Operations solo without bots. Co-op and bot teammates are unsupported.</p>
-      <h3 class="patch-title" data-ru="Что изменилось в 0.1.2">What changed in 0.1.2</h3>
-      <p class="patch-item" data-ru="Наплечники больше не перекрывают прицел. Приглушили засветку от ранца во время парения в любых помещениях и на открытом воздухе.">Shoulder pads no longer block the crosshair when aiming. Jump pack glare is reduced throughout hover.</p>
-      <p class="patch-item" data-ru="Пассивная выдача адреналина от «Самозаряда» теперь тихая. Звук идеального блока сохранён. Заряды больше не сгорают через 35 секунд. Исправили остаток и счётчик при одновременном получении и расходе заряда.">Self-Charging now grants adrenaline quietly. Perfect blocks retain their sound. Charges no longer expire after 35 seconds. Fixed the remaining charge and HUD count when a gain overlaps a spend.</p>
-      <p class="patch-item" data-ru="На земле лёгкий удар, удар с разбега или после уклонения с расходом адреналина восстанавливает полделения брони при попадании, даже со «Второй волной».">On the ground, spending adrenaline on a light, sprint or dodge attack restores half an Armour Segment on hit, even with Second Wave.</p>
-      <p class="patch-item" data-ru="В парении каждая выпущенная по ПКМ силовая волна возвращает полделения даже при промахе. Количество целей не влияет на награду. Отдельного отката в 8 секунд больше нет. «Броня от волны» открывает путь ко «Второй волне». Выпустите её в течение 2 секунд без дополнительного расхода заряда.">While hovering, each Power Wave fired with RMB restores half a segment, even on a miss. No extra reward for hitting a crowd or separate 8-second wait. Wave Armour now opens the path to Second Wave. Fire the second wave within 2 seconds at no extra charge.</p>
-      <p class="patch-item" data-ru="«Круг казни» после добивания отбрасывает врагов в радиусе 15 м вместо 7 м, наносит каждому 100 базового электрического урона и возвращает полделения за срабатывание. Откат остался 10 секунд. Высокое электрическое кольцо расходится сразу. Вместо звона блока слышны тяжёлый удар и треск разряда.">Circle of Execution now knocks enemies back within 15 m, up from 7 m, deals 100 base electrical damage per enemy and restores half a segment once per activation. The 10-second cooldown stays. A tall electric ring bursts out immediately with a heavy thump and crackle in place of the block chime.</p>
-      <p class="patch-item" data-ru="«Дрожь земли» теперь действует в радиусе 10 м вместо 15 м. Бонус к урону снижен с +50% до +35%. То же электрическое кольцо появляется на «Дрожи земли» и в финале суперудара после трёх лёгких атак (15 м). Звуки обоих ударов сохранены.">Ground Shake now reaches 10 m instead of 15 m and deals +35% damage instead of +50%. It and the final slam after three light attacks (15 m) share the new electric ring and keep their original sounds.</p>
-      <p class="patch-links" data-ru="&lt;a href=&quot;https://steamcommunity.com/sharedfiles/filedetails/changelog/3864658857&quot;&gt;История обновлений в Steam Workshop&lt;/a&gt;"><a href="https://steamcommunity.com/sharedfiles/filedetails/changelog/3864658857">Full Steam Workshop changelog</a></p>
+      <div id="latest-notes"></div>
+      <button class="log-link" aria-haspopup="dialog" data-ru="История изменений">Changelog</button>
       <h3 data-ru="Установка">Installation</h3>
       <p data-ru="Сохраните любимое оружие во втором или третьем наборе штурмовика. Закройте игру и сделайте резервную копию папки &lt;code&gt;%LOCALAPPDATA%\Saber\Space Marine 2\storage&lt;/code&gt;. Отключите другие моды. Выберите один способ установки. В Steam Workshop нажмите «Подписаться» и дождитесь загрузки. Если раньше ставили мод вручную, удалите старую ручную копию.">Move your favourite weapons to the second or third Assault loadout. Close the game and back up <code>%LOCALAPPDATA%\Saber\Space Marine 2\storage</code>. Disable other mods. Choose one installation method. On Steam Workshop, select Subscribe and wait for the download. Remove any previous manual copy before using Workshop.</p>
       <p data-ru="Для ручной установки распакуйте ZIP с Nexus Mods или скачайте PAK напрямую с GitHub. Положите &lt;code&gt;last_harvest.pak&lt;/code&gt; в &lt;code&gt;client_pc\root\mods&lt;/code&gt; в папке игры, не распаковывая файл.">For a manual install, extract the ZIP from Nexus Mods or download the PAK directly from GitHub. Place <code>last_harvest.pak</code> in <code>client_pc\root\mods</code> inside the game folder. Leave the file packed.</p>
@@ -118,9 +121,16 @@
       <p data-ru="Для парения нужен один полный заряд ранца. Само парение его не&amp;nbsp;расходует. &lt;kbd&gt;X&lt;/kbd&gt; включает и&amp;nbsp;выключает парение, &lt;kbd&gt;ПКМ&lt;/kbd&gt; выпускает волну. Сразу после рывка ранца та же кнопка запускает удар вблизи. Вблизи камеры герой становится полупрозрачным. В&amp;nbsp;фоторежиме можно свободно отдалять камеру и&amp;nbsp;проходить сквозь персонажей.">You need one full jump pack charge to hover. Hovering keeps that charge intact. Press <kbd>X</kbd> to enter or leave hover mode and <kbd>RMB</kbd> to fire a Power Wave. Right after a jump pack dash, the same button triggers a melee strike. The Marine fades when the camera gets close. In Photo Mode, you can pull the camera further back and move through characters.</p>
       <h3 data-ru="Как листать">Navigation</h3>
       <p data-ru="Выберите раздел внизу, проведите по&amp;nbsp;экрану или используйте клавиши влево и&amp;nbsp;вправо. Клавиша &lt;kbd&gt;F&lt;/kbd&gt; переключает полноэкранный режим.">Choose a section below, swipe, or use the left and right arrow keys. Press <kbd>F</kbd> to toggle full screen.</p>
-      <footer data-ru="Last Harvest 0.1.2 · Кадры из операций. Тексты перков в&amp;nbsp;игре на&amp;nbsp;английском.">Last Harvest 0.1.2 · Screenshots from Operations. In-game perk descriptions are in English.</footer>
+      <footer>Last Harvest <span data-version></span> · <span data-ru="Кадры из операций. Тексты перков в&amp;nbsp;игре на&amp;nbsp;английском.">Screenshots from Operations. In-game perk descriptions are in English.</span></footer>
     </div>
   </dialog>
   <dialog id="builder" aria-labelledby="builder-title"></dialog>
+  <dialog id="changelog" aria-labelledby="log-title">
+    <div class="log-head">
+      <h2 id="log-title" data-ru="История изменений">Changelog</h2>
+      <button id="log-close" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <div id="log-list" tabindex="0" role="region" aria-labelledby="log-title"></div>
+  </dialog>
 </body>
 </html>
