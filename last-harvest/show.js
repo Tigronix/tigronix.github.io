@@ -74,6 +74,51 @@ const altRU={
   "sandstorm": "Очередь по наступающему рою из наручного болтера"
 };
 const {pick}=siteLanguage;
+
+const coop=byId('coop'),tip=byId('coop-tip');
+let coopClicked=false;
+function closeCoop(){
+  tip.hidden=true;
+  coopClicked=false;
+  coop.setAttribute('aria-expanded','false');
+}
+function placeCoop(){
+  if(tip.hidden)return;
+  const r=coop.getBoundingClientRect();
+  const top=Math.max(0,document.querySelector('header').getBoundingClientRect().bottom);
+  if(r.bottom<=top||r.top>=innerHeight)return closeCoop();
+  const center=r.left+r.width/2;
+  const left=Math.max(12,Math.min(center-tip.offsetWidth/2,document.documentElement.clientWidth-tip.offsetWidth-12));
+  const below=r.top-top<tip.offsetHeight+20 && innerHeight-r.bottom>r.top-top;
+  tip.classList.toggle('below',below);
+  tip.style.setProperty('--arrow',(center-left)+'px');
+  tip.style.left=left+'px';
+  tip.style.top=(below?r.bottom+10:r.top-tip.offsetHeight-10)+'px';
+}
+function openCoop(){
+  tip.hidden=false;
+  coop.setAttribute('aria-expanded','true');
+  placeCoop();
+}
+const hint=coop.parentElement;
+hint.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')openCoop()});
+hint.addEventListener('pointerleave',e=>{
+  if(e.pointerType==='mouse'&&!coop.matches(':focus-visible'))closeCoop();
+});
+coop.onfocus=()=>{if(coop.matches(':focus-visible'))openCoop()};
+coop.onblur=closeCoop;
+coop.onclick=e=>{
+  if(coopClicked||(!e.detail&&!tip.hidden))return closeCoop();
+  coopClicked=true;
+  openCoop();
+};
+document.addEventListener('pointerdown',e=>{if(!tip.hidden&&!hint.contains(e.target))closeCoop()});
+document.addEventListener('focusin',e=>{if(!tip.hidden&&!hint.contains(e.target))closeCoop()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCoop()});
+window.addEventListener('scroll',placeCoop,{passive:true});
+window.addEventListener('resize',placeCoop);
+window.addEventListener('blur',closeCoop);
+
 // Clone before the language switcher and changelog bind their controls.
 const logButton=document.querySelector('.intro .log-link');
 for(const row of document.querySelectorAll('article:not(.intro) .release-kicker')){
@@ -101,6 +146,7 @@ let page=0, frame=0;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 let frameRequest=0;
 function showFrame(n,attempt=0){
+  closeCoop();
   const request=++frameRequest;
   frame=n;
   const alt=pick(altEN,altRU);

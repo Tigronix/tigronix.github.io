@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0c0e0e">
-  <meta name="description" content="Last Harvest is a solo Assault mod for Space Marine 2. Explore twin power fists, wrist-mounted bolters, hovering, new attacks and 28 perks.">
+  <meta name="description" content="Last Harvest is a mod for the Assault class in Space Marine 2. Explore twin power fists, wrist-mounted bolters, hovering, new attacks and 28 perks.">
   <title>Last Harvest — Space Marine 2 Mod</title>
   <link rel="icon" type="image/svg+xml" href="crest.svg?v=2">
   <link rel="preload" href="fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="art/ops/breach.png" as="image">
-  <link rel="stylesheet" href="style.css?v=012">
-  <link rel="stylesheet" href="mobile.css?v=012">
+  <link rel="stylesheet" href="style.css?v=coop1">
+  <link rel="stylesheet" href="mobile.css?v=coop1">
   <link rel="stylesheet" href="perks.css?v=5">
-  <script defer src="lang.js"></script>
+  <script defer src="lang.js?v=coop1"></script>
   <script defer src="trees.js?v=012"></script>
   <script defer src="trees-en.js?v=012"></script>
   <script defer src="selection.js"></script>
@@ -20,7 +20,7 @@
   <script defer src="releases.js?v=013"></script>
   <script defer src="release.js?v=history"></script>
   <script defer src="perks.js?v=4"></script>
-  <script defer src="show.js?v=slides1"></script>
+  <script defer src="show.js?v=coop1"></script>
   <link rel="stylesheet" href="changelog.css?v=slides1">
   <script defer src="changelog.js"></script>
 </head>
@@ -62,7 +62,17 @@
           </div>
           <h1 class="ink"><span>Last</span> <em>Harvest</em></h1>
           <p data-ru="Вместо пистолета и&amp;nbsp;одного силового кулака у&amp;nbsp;штурмовика теперь два кулака со&amp;nbsp;встроенными болтерами. Он&amp;nbsp;может зависнуть над врагами, дать очередь и&amp;nbsp;рывком ворваться в&amp;nbsp;толпу.">Trade your pistol and single power fist for two power fists with built-in bolters. Hover above the swarm, fire a burst, then dash straight into melee.</p>
-          <div class="spec"><span><svg class="icon"><use href="#user"/></svg><b data-ru="Одиночные операции">Solo Operations</b></span><span><svg class="icon wide"><use href="#keyboard"/></svg><b data-ru="Клавиатура и мышь">Keyboard &amp; mouse</b></span></div>
+          <div class="spec">
+            <span><svg class="icon" aria-hidden="true"><use href="#user"/></svg><b data-ru="Операции">Operations</b></span>
+            <div class="coop">
+              <button id="coop" type="button" aria-expanded="false" aria-controls="coop-tip" aria-describedby="coop-tip">
+                <svg class="icon" aria-hidden="true"><use href="#info"/></svg>
+                <b data-ru="Кооператив · не проверен">Co-op · untested</b>
+              </button>
+              <div id="coop-tip" role="tooltip" hidden data-ru="Можете попробовать сыграть с друзьями. Пока мы проверили игру только с ботами. В кооперативе возможны ошибки и вылеты.">You can try playing with friends. We’ve only tested with bots so far. You may run into bugs or crashes in co-op.</div>
+            </div>
+            <span><svg class="icon wide" aria-hidden="true"><use href="#keyboard"/></svg><b data-ru="Клавиатура и мышь">Keyboard &amp; mouse</b></span>
+          </div>
         </article>
         <article hidden>
           <div class="kicker release-kicker"><span data-ru="Стрельба с двух рук">Dual wielding</span></div>
@@ -115,11 +125,12 @@
       <p data-ru="&lt;strong&gt;Правый кулак&lt;/strong&gt; — Last Harvest · Gauntlets → «Внешний вид». Левый по умолчанию повторяет правый. Чтобы выбрать другой облик, откройте «Изменить броню» → «Персональный набор брони» → «Л. рукавица» и выберите вариант Last Harvest."><strong>Right fist</strong> — Last Harvest · Gauntlets → Appearance. The left fist matches the right by default. To give it a different look, open Edit Armour → Custom Armour Set → L. Gauntlet and choose a Last Harvest skin.</p>
       <p data-ru="&lt;strong&gt;Всё ещё не видно кулака или болтера?&lt;/strong&gt; Там же откройте «Пр. рукавица» и выберите Mark X Tacticus (первая карточка)."><strong>Still missing a fist or bolter?</strong> In the same menu, open R. Gauntlet and select Mark X Tacticus (first tile).</p>
       <p data-ru="Если перки заблокированы, вернитесь к титульному экрану и нажмите «Продолжить».">If perks are locked, return to the title screen and choose Continue.</p>
-      <h3 data-ru="Игра с ботами">Playing with bots</h3>
-      <p data-ru="Исправлен вылет в начале операции с ботом-штурмовиком в отряде. С ботами проверили начало «Инферно» до победы над Нейротропом. Вылетов не было. Бот-штурмовик носит обычный молот. Полную операцию от начала до конца и кооператив с другими игроками пока не проверяли.">Fixed a crash at the start of an Operation with an Assault bot in the squad. In testing with bots, we played through the opening of Inferno and defeated the Neurothrope without a crash. The Assault bot uses its standard Thunder Hammer. We haven’t tested a full Operation from start to finish or co-op with other players yet.</p>
+      <h3 data-ru="Операции с ботами и друзьями">Operations with bots and friends</h3>
+      <p data-ru="Исправлен вылет в начале операции с ботом-штурмовиком в отряде. С ботами проверили начало «Инферно» до победы над Нейротропом. Вылетов не было. Бот-штурмовик носит обычный молот. Полную операцию от начала до конца пока не проверяли.">Fixed a crash at the start of an Operation with an Assault bot in the squad. In testing with bots, we played through the opening of Inferno and defeated the Neurothrope without a crash. The Assault bot uses its standard Thunder Hammer. We haven’t tested a full Operation from start to finish yet.</p>
+      <p data-ru="Можете попробовать сыграть с друзьями. Кооператив мы пока не проверяли, поэтому возможны ошибки и вылеты.">You can try playing with friends. We haven’t tested co-op yet, so you may run into bugs or crashes.</p>
       <p data-ru="У капсулы снабжения можно повторно выбрать набор, с которым вы начали операцию. Переход на другой набор пока не проверяли.">At a resupply pod, you can reselect the loadout you started the Operation with. Switching to a different loadout hasn’t been tested yet.</p>
       <p data-ru="С комплектами чемпионов Гвардии Ворона и Белых Шрамов кулаки могут отображаться неверно. Клавиши парения и силовой волны фиксированы. Описания перков в игре всегда на английском. Обновления игры могут повлиять на совместимость.">The Raven Guard and White Scars Champion sets may not display both fists correctly. Hover and Power Wave use fixed keys. In-game perk descriptions are in English. Game updates may affect compatibility.</p>
-      <p data-ru="Last Harvest — фанатский прототип Витольда (Tigronix) для одиночных операций в Warhammer 40,000: Space Marine 2.">Last Harvest is a fan-made prototype by Vitold (Tigronix) for solo Operations in Warhammer 40,000: Space Marine 2.</p>
+      <p data-ru="Last Harvest — фанатский прототип Витольда (Tigronix) для режима «Операции» в Warhammer 40,000: Space Marine 2.">Last Harvest is a fan-made prototype by Vitold (Tigronix) for Operations in Warhammer 40,000: Space Marine 2.</p>
       <div id="latest-notes"></div>
       <button class="log-link" aria-haspopup="dialog" data-ru="История изменений">Changelog</button>
       <h3 data-ru="Установка">Installation</h3>

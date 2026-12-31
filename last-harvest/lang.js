@@ -14,8 +14,8 @@ const siteLanguage = (() => {
       ? pick('Perk Trees — Last Harvest', 'Деревья перков — Last Harvest')
       : pick('Last Harvest — Space Marine 2 Mod','Last Harvest — мод для Space Marine 2');
     document.querySelector('meta[name=description]').content = pick(
-      'Last Harvest is a solo Assault mod for Space Marine 2. Explore twin power fists, wrist-mounted bolters, hovering, new attacks and 28 perks.',
-      'Last Harvest — одиночный мод для Space Marine 2. Два силовых кулака со встроенными болтерами, парение, новые удары и 28 перков штурмовика.'
+      'Last Harvest is a mod for the Assault class in Space Marine 2. Explore twin power fists, wrist-mounted bolters, hovering, new attacks and 28 perks.',
+      'Last Harvest — мод для штурмовика в Space Marine 2. Два силовых кулака со встроенными болтерами, парение, новые удары и 28 перков штурмовика.'
     );
   }
   function updateURL() {
