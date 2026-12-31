@@ -17,7 +17,7 @@
   <script defer src="trees-en.js?v=012"></script>
   <script defer src="selection.js"></script>
   <script defer src="contact.js?v=3"></script>
-  <script defer src="releases.js?v=012"></script>
+  <script defer src="releases.js?v=013"></script>
   <script defer src="release.js?v=history"></script>
   <script defer src="perks.js?v=4"></script>
   <script defer src="show.js?v=slides1"></script>
@@ -62,7 +62,7 @@
           </div>
           <h1 class="ink"><span>Last</span> <em>Harvest</em></h1>
           <p data-ru="Вместо пистолета и&amp;nbsp;одного силового кулака у&amp;nbsp;штурмовика теперь два кулака со&amp;nbsp;встроенными болтерами. Он&amp;nbsp;может зависнуть над врагами, дать очередь и&amp;nbsp;рывком ворваться в&amp;nbsp;толпу.">Trade your pistol and single power fist for two power fists with built-in bolters. Hover above the swarm, fire a burst, then dash straight into melee.</p>
-          <div class="spec"><span><svg class="icon"><use href="#user"/></svg><b data-ru="Соло без ботов">Solo without bots</b></span><span><svg class="icon wide"><use href="#keyboard"/></svg><b data-ru="Клавиатура и мышь">Keyboard &amp; mouse</b></span></div>
+          <div class="spec"><span><svg class="icon"><use href="#user"/></svg><b data-ru="Одиночные операции">Solo Operations</b></span><span><svg class="icon wide"><use href="#keyboard"/></svg><b data-ru="Клавиатура и мышь">Keyboard &amp; mouse</b></span></div>
         </article>
         <article hidden>
           <div class="kicker release-kicker"><span data-ru="Стрельба с двух рук">Dual wielding</span></div>
@@ -103,18 +103,29 @@
   </main>
   <dialog id="more" aria-labelledby="modalName">
     <div class="bar"><h2 id="modalName" data-ru="О моде">About the mod</h2><div class="get-mod"></div><button class="primary" id="about-browse" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#tree"/></svg><span data-ru="Выбрать перки">Choose perks</span></button><button id="closeBtn" aria-label="Close"><svg class="icon"><use href="#close"/></svg></button></div>
-    <div class="business-contact"></div>
     <div id="details" class="modal-body">
-      <p data-ru="Last Harvest — фанатский прототип Витольда (Tigronix) для Warhammer 40,000: Space Marine 2. Рассчитан на одиночные операции без ботов. Кооператив и игра с ботами не поддерживаются.">Last Harvest is a fan-made prototype by Vitold (Tigronix) for Warhammer 40,000: Space Marine 2. Play Operations solo without bots. Co-op and bot teammates are unsupported.</p>
+      <h3 data-ru="ПЕРЕД ВЫСАДКОЙ">BEFORE YOU DEPLOY</h3>
+      <p data-ru="&lt;strong&gt;&lt;u&gt;ВАЖНО! ШТУРМОВИК ДОЛЖЕН БЫТЬ АКТИВНЫМ КЛАССОМ&lt;/u&gt;&lt;/strong&gt;"><strong><u>IMPORTANT! ASSAULT MUST BE YOUR ACTIVE CLASS</u></strong></p>
+      <p data-ru="Если вы загрузились на боевую баржу другим классом, просто открыть вкладку «Штурмовик» недостаточно. В предпросмотре кулаки могут не появиться.">If you arrived on the Battle Barge as another class, simply opening the Assault tab may leave the fists invisible in the preview.</p>
+      <ol>
+      <li data-ru="В Оружейном зале выберите штурмовика.">Select Assault in the Armouring Hall.</li>
+      <li data-ru="&lt;strong&gt;Выйдите из Оружейного зала&lt;/strong&gt; и дождитесь, пока штурмовик загрузится и станет активным классом на боевой барже. Рядом с вашим именем появится меч с крыльями."><strong>Leave the Armouring Hall</strong> and wait for your Assault Marine to load on the Battle Barge. A winged sword next to your name means Assault is now active.</li>
+      <li data-ru="&lt;strong&gt;Снова войдите в Оружейный зал.&lt;/strong&gt; В первом наборе штурмовика выберите &lt;strong&gt;Last Harvest · Gauntlets&lt;/strong&gt; в слоте ближнего боя и &lt;strong&gt;Last Harvest · Bolters&lt;/strong&gt; в слоте пистолета. Теперь видны оба кулака, можно менять их облик и цвет."><strong>Re-enter the Armouring Hall.</strong> In Assault Loadout 1, equip <strong>Last Harvest · Gauntlets</strong> in the melee slot and <strong>Last Harvest · Bolters</strong> in the pistol slot. You can now see both fists and change their appearance and colour.</li>
+      </ol>
+      <p data-ru="&lt;strong&gt;Правый кулак&lt;/strong&gt; — Last Harvest · Gauntlets → «Внешний вид». Левый по умолчанию повторяет правый. Чтобы выбрать другой облик, откройте «Изменить броню» → «Персональный набор брони» → «Л. рукавица» и выберите вариант Last Harvest."><strong>Right fist</strong> — Last Harvest · Gauntlets → Appearance. The left fist matches the right by default. To give it a different look, open Edit Armour → Custom Armour Set → L. Gauntlet and choose a Last Harvest skin.</p>
+      <p data-ru="&lt;strong&gt;Всё ещё не видно кулака или болтера?&lt;/strong&gt; Там же откройте «Пр. рукавица» и выберите Mark X Tacticus (первая карточка)."><strong>Still missing a fist or bolter?</strong> In the same menu, open R. Gauntlet and select Mark X Tacticus (first tile).</p>
+      <p data-ru="Если перки заблокированы, вернитесь к титульному экрану и нажмите «Продолжить».">If perks are locked, return to the title screen and choose Continue.</p>
+      <h3 data-ru="Игра с ботами">Playing with bots</h3>
+      <p data-ru="Исправлен вылет в начале операции с ботом-штурмовиком в отряде. С ботами проверили начало «Инферно» до победы над Нейротропом. Вылетов не было. Бот-штурмовик носит обычный молот. Полную операцию от начала до конца и кооператив с другими игроками пока не проверяли.">Fixed a crash at the start of an Operation with an Assault bot in the squad. In testing with bots, we played through the opening of Inferno and defeated the Neurothrope without a crash. The Assault bot uses its standard Thunder Hammer. We haven’t tested a full Operation from start to finish or co-op with other players yet.</p>
+      <p data-ru="У капсулы снабжения можно повторно выбрать набор, с которым вы начали операцию. Переход на другой набор пока не проверяли.">At a resupply pod, you can reselect the loadout you started the Operation with. Switching to a different loadout hasn’t been tested yet.</p>
+      <p data-ru="С комплектами чемпионов Гвардии Ворона и Белых Шрамов кулаки могут отображаться неверно. Клавиши парения и силовой волны фиксированы. Описания перков в игре всегда на английском. Обновления игры могут повлиять на совместимость.">The Raven Guard and White Scars Champion sets may not display both fists correctly. Hover and Power Wave use fixed keys. In-game perk descriptions are in English. Game updates may affect compatibility.</p>
+      <p data-ru="Last Harvest — фанатский прототип Витольда (Tigronix) для одиночных операций в Warhammer 40,000: Space Marine 2.">Last Harvest is a fan-made prototype by Vitold (Tigronix) for solo Operations in Warhammer 40,000: Space Marine 2.</p>
       <div id="latest-notes"></div>
       <button class="log-link" aria-haspopup="dialog" data-ru="История изменений">Changelog</button>
       <h3 data-ru="Установка">Installation</h3>
       <p data-ru="Сохраните любимое оружие во втором или третьем наборе штурмовика. Закройте игру и сделайте резервную копию папки &lt;code&gt;%LOCALAPPDATA%\Saber\Space Marine 2\storage&lt;/code&gt;. Отключите другие моды. Выберите один способ установки. В Steam Workshop нажмите «Подписаться» и дождитесь загрузки. Если раньше ставили мод вручную, удалите старую ручную копию.">Move your favourite weapons to the second or third Assault loadout. Close the game and back up <code>%LOCALAPPDATA%\Saber\Space Marine 2\storage</code>. Disable other mods. Choose one installation method. On Steam Workshop, select Subscribe and wait for the download. Remove any previous manual copy before using Workshop.</p>
       <p data-ru="Для ручной установки распакуйте ZIP с Nexus Mods или скачайте PAK напрямую с GitHub. Положите &lt;code&gt;last_harvest.pak&lt;/code&gt; в &lt;code&gt;client_pc\root\mods&lt;/code&gt; в папке игры, не распаковывая файл.">For a manual install, extract the ZIP from Nexus Mods or download the PAK directly from GitHub. Place <code>last_harvest.pak</code> in <code>client_pc\root\mods</code> inside the game folder. Leave the file packed.</p>
       <p data-ru="При ручном обновлении замените прежний PAK. Для удаления закройте игру и отпишитесь в Steam или уберите установленный вручную PAK.">When updating manually, replace the previous PAK. To remove the mod, close the game and unsubscribe or remove the manual PAK.</p>
-      <h3 data-ru="Снаряжение">Loadout</h3>
-      <p data-ru="В&amp;nbsp;первом наборе штурмовика кулаки занимают слот ближнего боя, а&amp;nbsp;болтеры — слот пистолета. Комплект выбирают до&amp;nbsp;операции и&amp;nbsp;не&amp;nbsp;меняют у&amp;nbsp;капсулы. С&amp;nbsp;модом обычный силовой кулак работает некорректно.">Use the first Assault loadout. The fists occupy the melee slot and the bolters take the pistol slot. Equip both before the mission and keep the same loadout at drop pods. The standard power fist doesn’t work correctly with this mod.</p>
-      <p data-ru="Выберите Last Harvest · Gauntlets и Last Harvest · Bolters. Если перки закрыты, вернитесь к титульному экрану и нажмите «Продолжить». Если пропала модель, выберите Mark X Tacticus в слоте правой перчатки своего комплекта брони.">Equip Last Harvest · Gauntlets and Last Harvest · Bolters. If perks are locked, return to the title screen and choose Continue. For a missing model, select Mark X Tacticus in the right gauntlet slot of your custom armour set.</p>
       <h3 data-ru="Приёмы">Combos</h3>
       <p data-ru="После уворота или рывка можно продолжить серию из четырёх лёгких ударов. Удержание атаки в начале серии даёт «Двойной топор». Идеальный блок даёт заряд до расхода. Попадание лёгким ударом, с разбега или после уклонения тратит заряд, отбрасывает врагов и возвращает полделения брони.">Dodge or dash between the four light hits of your combo. Hold attack at the start for Thrust Jab. A perfect block stores a charge until you spend it. Connect with a light, sprint or dodge attack to spend a charge, knock enemies back and restore half an armour segment.</p>
       <h3 data-ru="Парение и камера">Hovering and camera</h3>
@@ -123,6 +134,7 @@
       <p data-ru="Выберите раздел внизу, проведите по&amp;nbsp;экрану или используйте клавиши влево и&amp;nbsp;вправо. Клавиша &lt;kbd&gt;F&lt;/kbd&gt; переключает полноэкранный режим.">Choose a section below, swipe, or use the left and right arrow keys. Press <kbd>F</kbd> to toggle full screen.</p>
       <footer>Last Harvest <span data-version></span> · <span data-ru="Кадры из операций. Тексты перков в&amp;nbsp;игре на&amp;nbsp;английском.">Screenshots from Operations. In-game perk descriptions are in English.</span></footer>
     </div>
+    <div class="business-contact"></div>
   </dialog>
   <dialog id="builder" aria-labelledby="builder-title"></dialog>
   <dialog id="changelog" aria-labelledby="log-title">
